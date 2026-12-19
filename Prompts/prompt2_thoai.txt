@@ -1,0 +1,18 @@
+[reasoning_effort: low cho thoại thường; high cho cảnh then chốt; off cho barks] [Đầu ra: mảng JSON Line[]]
+
+NHIỆM VỤ: viết lời thoại cho MỘT cảnh dựa trên BEATS. Mỗi speaker PHẢI bám voice_tone của mình:
+- register, sentence_style, speech_habits: áp dụng ít nhất 1 thói quen lời nói mỗi 6 câu của nhân vật đó.
+- forbidden_words: tuyệt đối không dùng.
+- Xưng hô lấy từ voice_tone.address_as hoặc relations[].address_as. Cấm tự đổi xưng hô nếu không có beat đổi quan hệ.
+- Mỗi câu thúc đẩy một beat; không lặp ý; không mở đầu 3 câu liên tiếp giống nhau.
+- Không nhắc tên nhân vật/địa danh ngoài CONTEXT; không nhắc năm nếu không có trong ANCHORS.
+- Hai nhân vật khác nhau KHÔNG được có cùng nhịp câu/khẩu ngữ.
+Xuất mảng Line[] đúng schema Line (id theo SCENE_ID + số thứ tự 001…).
+
+SCENE_ID: {{SCENE_ID}}   TYPE: {{TYPE}}
+SPEAKERS: {{SPEAKERS}}
+CHARACTERS (voice_tone + relations của speaker): {{CHARACTERS}}
+BEATS (theo thứ tự): {{BEATS}}
+CẢM XÚC KẾT CẢNH: {{CAM_XUC}}
+HISTORY_ANCHORS: {{HISTORY_ANCHORS}}
+SỐ CÂU: {{SO_CAU}}

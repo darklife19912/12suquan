@@ -1,0 +1,26 @@
+[reasoning_effort khuyến nghị: high (xhigh nếu chương có nhánh/phản bộ)] [Đầu ra: 1 object JSON Chapter]
+
+NHIỆM VỤ: sinh MỘT file chương hoàn chỉnh. Thứ tự cảnh bắt buộc: intro → pre_battle → battle → post_battle → (choice nếu chương có choice_id).
+Ràng buộc:
+- Mọi speaker phải thuộc CHARACTERS_ALLOWED hoặc là "narrator".
+- Nhân vật chỉ được nói nếu join_chapter <= chương hiện tại (hoặc là địch của chương).
+- Mốc năm chỉ lấy từ HISTORY_ANCHORS; year_hint là chuỗi như "965–967".
+- Nếu có choice: copy NGUYÊN VĂN effects, flags_set, next_scene từ CHOICE_REGISTRY; chỉ được viết label_vi, preview_vi.
+- battle.map_id bằng MAP_ID đầu vào; objective_ref khớp objective của map.
+- Mỗi câu thoại phải có historicity.
+SCHEMA:
+Chapter { schema_version:"1.0", id:/^ch_a[1-5]_[0-9]{2}$/, act_id:/^act_0[1-5]$/, title_vi, year_hint, historicity:(SU_THUC|TRUYEN_THUYET|CAN_KIEM_CHUNG|HU_CAU), summary_vi<=300, unlock:{requires_chapters:[], requires_flags:[]}, generic_units:[{id:/^unit_generic_/, name_vi, role}], scenes:Scene[] }
+Scene { id:/^sc_a[1-5]_[0-9]{2}_[0-9]{2}$/, type:(intro|pre_battle|battle|post_battle|choice), bg, bgm, lines?:Line[], battle?:{map_id, objective_ref, player_roster:[], boss_id?, turn_limit:int|null, reinforcements:[{turn,count,from}]}, choice?:{choice_id, prompt_vi, options:[{id:A|B|C, label_vi, preview_vi<=100, effects:{prestige,allies,stability,control}, flags_set:[], next_scene}]}, next:string|null }
+Line { id:/^ln_a[1-5]_[0-9]{2}_[0-9]{2}_[0-9]{3}$/, speaker, emotion:(neutral|angry|sad|resolute|smile|worried|proud), text<=140, historicity, flags_set?:[] }
+
+CHAPTER_ID: {{CHAPTER_ID}}
+ACT_ID: {{ACT_ID}}
+MAP_ID: {{MAP_ID}}
+CHOICE_ID: {{CHOICE_ID hoặc null}}
+BỐI CẢNH CHƯƠNG (đã gắn nhãn SU_THUC/HU_CAU): {{BOI_CANH}}
+HISTORY_ANCHORS: {{HISTORY_ANCHORS}}
+CHARACTERS_ALLOWED: {{CHARACTERS_ALLOWED}}
+MAP_OBJECTIVE: {{MAP_OBJECTIVE}}
+CHOICE_REGISTRY: {{CHOICE_REGISTRY hoặc null}}
+SỐ CÂU MỖI CẢNH: intro 8–12, pre_battle 10–16, post_battle 8–12.
+Chỉ xuất JSON Chapter.

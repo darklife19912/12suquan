@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "note": "Kế hoạch chương v1; map_id là chỗ giữ chỗ, sinh bằng Prompt 3.",
+  "chapters": [
+    {
+      "id": "ch_a1_01",
+      "title_vi": "Cờ Lau Nở Rộ",
+      "map_id": "map_a1_01",
+      "location_vi": "Hoa Lư, Ninh Bình",
+      "brief_vi": "Hướng dẫn: di chuyển, cận chiến, địa hình; đánh toán cướp quấy làng"
+    },
+    {
+      "id": "ch_a1_02",
+      "title_vi": "Chiêu Mộ Hào Kiệt",
+      "map_id": "map_a1_02",
+      "location_vi": "Vùng núi Hoa Lư",
+      "brief_vi": "Chiêu mộ Nguyễn Bặc; giới thiệu uy tín"
+    },
+    {
+      "id": "ch_a1_03",
+      "title_vi": "Căn Cứ Hoa Lư",
+      "map_id": "map_a1_03",
+      "location_vi": "Hoa Lư",
+      "brief_vi": "Phòng thủ trước một thế lực nhỏ; quản lý căn cứ"
+    },
+    {
+      "id": "ch_a2_01",
+      "title_vi": "Sứ Giả Bố Hải Khẩu",
+      "map_id": "map_a2_01",
+      "location_vi": "Đường đến Bố Hải Khẩu",
+      "brief_vi": "Hộ tống sứ giả; giới thiệu ngoại giao; Lê Hoàn gia nhập"
+    },
+    {
+      "id": "ch_a2_02",
+      "title_vi": "Đằng Châu",
+      "map_id": "map_a2_02",
+      "location_vi": "Đằng Châu",
+      "brief_vi": "Đối đầu/thu phục Phạm Bạch Hổ"
+    },
+    {
+      "id": "ch_a2_03",
+      "title_vi": "Bảo Vệ Bố Hải Khẩu",
+      "map_id": "map_a2_03",
+      "location_vi": "Bố Hải Khẩu",
+      "brief_vi": "Giải vây; CHOICE a2 cuối chương"
+    },
+    {
+      "id": "ch_a3_01",
+      "title_vi": "Đỗ Động Giang",
+      "map_id": "map_a3_01",
+      "location_vi": "Đỗ Động Giang",
+      "brief_vi": "Trinh sát, tiền đồn; giới thiệu công thành"
+    },
+    {
+      "id": "ch_a3_02",
+      "title_vi": "Mưu Lược Ban Đêm",
+      "map_id": "map_a3_02",
+      "location_vi": "Ngoại thành Đỗ Động Giang",
+      "brief_vi": "Tập kích đêm / dụ hàng / ly gián"
+    },
+    {
+      "id": "ch_a3_03",
+      "title_vi": "Quyết Chiến Đỗ Động Giang",
+      "map_id": "map_a3_03",
+      "location_vi": "Đỗ Động Giang",
+      "brief_vi": "Trận then chốt; CHOICE a3 cuối chương"
+    },
+    {
+      "id": "ch_a4_01",
+      "title_vi": "Tây Hồ",
+      "map_id": "map_a4_01",
+      "location_vi": "Tây Hồ",
+      "brief_vi": "Chiến đấu sông nước"
+    },
+    {
+      "id": "ch_a4_02",
+      "title_vi": "Tàn Dư Nhà Ngô",
+      "map_id": "map_a4_02",
+      "location_vi": "Đất họ Ngô",
+      "brief_vi": "Đàm phán/đối đầu họ Ngô"
+    },
+    {
+      "id": "ch_a4_03",
+      "title_vi": "Quyết Chiến Tây Hồ",
+      "map_id": "map_a4_03",
+      "location_vi": "Tây Hồ",
+      "brief_vi": "Trận cuối dẹp loạn; CHOICE a4 cuối chương"
+    },
+    {
+      "id": "ch_a5_01",
+      "title_vi": "Củng Cố Chính Quyền",
+      "map_id": "map_a5_01",
+      "location_vi": "Hoa Lư",
+      "brief_vi": "Dẹp nổi loạn nhỏ; CHOICE a5 dựng triều"
+    },
+    {
+      "id": "ch_a5_02",
+      "title_vi": "Ngoại Bang",
+      "map_id": "map_a5_02",
+      "location_vi": "Biên giới phía Bắc",
+      "brief_vi": "Phòng thủ biên giới; bối cảnh nhà Tống"
+    },
+    {
+      "id": "ch_a5_03",
+      "title_vi": "Lễ Đăng Quang",
+      "map_id": "map_a5_03",
+      "location_vi": "Hoa Lư",
+      "brief_vi": "Đăng quang 968; chạy EndingEvaluator"
+    }
+  ]
+}

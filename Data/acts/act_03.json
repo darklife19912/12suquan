@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "act_03",
+  "title_vi": "Đối đầu Đỗ Cảnh Thạc",
+  "year_range": "966–967",
+  "year_range_certainty": "CAN_KIEM_CHUNG: chia mốc trong 965–967 là HU_CAU",
+  "chapters": [
+    "ch_a3_01",
+    "ch_a3_02",
+    "ch_a3_03"
+  ],
+  "choice_id": "choice_a3"
+}

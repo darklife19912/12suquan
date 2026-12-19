@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "grid": {
+    "w": 12,
+    "h": 10
+  },
+  "clamp": {
+    "min": 0,
+    "max": 50
+  },
+  "start_state": {
+    "prestige": 10,
+    "allies": 10,
+    "stability": 10,
+    "control": 10
+  },
+  "stat_caps": {
+    "hp": 60,
+    "str": 30,
+    "skl": 30,
+    "spd": 30,
+    "lck": 30,
+    "def": 30,
+    "res": 30,
+    "mov": 9
+  },
+  "move_cost": {
+    "Plain": {
+      "Foot": 1,
+      "Horse": 1,
+      "Elephant": 1
+    },
+    "Road": {
+      "Foot": 1,
+      "Horse": 1,
+      "Elephant": 1
+    },
+    "Forest": {
+      "Foot": 2,
+      "Horse": 3,
+      "Elephant": 3
+    },
+    "Hill": {
+      "Foot": 2,
+      "Horse": 3,
+      "Elephant": 2
+    },
+    "Bridge": {
+      "Foot": 1,
+      "Horse": 1,
+      "Elephant": 1
+    },
+    "Village": {
+      "Foot": 1,
+      "Horse": 1,
+      "Elephant": 1
+    },
+    "Fort": {
+      "Foot": 1,
+      "Horse": 1,
+      "Elephant": 1
+    },
+    "Swamp": {
+      "Foot": 3,
+      "Horse": 4,
+      "Elephant": 3
+    },
+    "Mountain": null,
+    "River": null
+  },
+  "terrain_bonus": {
+    "Plain": {
+      "def": 0,
+      "avoid": 0
+    },
+    "Road": {
+      "def": 0,
+      "avoid": 0
+    },
+    "Forest": {
+      "def": 1,
+      "avoid": 20
+    },
+    "Hill": {
+      "def": 2,
+      "avoid": 10
+    },
+    "Bridge": {
+      "def": 0,
+      "avoid": 0
+    },
+    "Village": {
+      "def": 1,
+      "avoid": 10
+    },
+    "Fort": {
+      "def": 3,
+      "avoid": 20
+    },
+    "Swamp": {
+      "def": 0,
+      "avoid": -10
+    }
+  },
+  "combat": {
+    "double_spd_diff": 4,
+    "triangle": {
+      "might": 1,
+      "hit": 10
+    },
+    "weapon_cycle": [
+      "Giáo",
+      "Đao",
+      "Phủ"
+    ]
+  },
+  "note": "Số liệu cân bằng ban đầu [HƯ CẤU], chỉnh sau playtest."
+}

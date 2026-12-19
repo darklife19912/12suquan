@@ -1,0 +1,27 @@
+[reasoning_effort: high (Grid, Combat); low (Turn, Choice, Ending); off (boilerplate)] [Đầu ra: các khối file, không JSON]
+
+NHIỆM VỤ: sinh mã C# cho Unity 2022.3 LTS (C# 9), module: {{SYSTEM_NAME}} (GridSystem | TurnSystem | CombatSystem | ChoiceSystem | EndingEvaluator).
+KIẾN TRÚC BẮT BUỘC:
+- Namespace DaiCoViet.<Module>. Mỗi file 1 type, tên file = tên type.
+- Tách logic thuần (không kế thừa MonoBehaviour) khỏi lớp MonoBehaviour mỏng. Logic thuần phải test được bằng NUnit EditMode.
+- Không package ngoài, trừ Newtonsoft.Json. Không LINQ, không foreach trên List<T> trong đường nóng. Không cấp phát mỗi frame; mảng 1D cho lưới, buffer dùng lại, object pool.
+- Không Find*/GetComponent trong Update. Không singleton tĩnh; dùng constructor injection hoặc interface.
+- Không hard-code số cân bằng: đọc từ GameConfig. RNG: inject IRandom (seed được).
+- Sự kiện dùng C# event/Action; huỷ đăng ký trong OnDestroy/Dispose.
+- Mọi API public có XML doc 1 dòng. Không TODO, không pseudo-code, không bỏ lửng.
+- TỰ KIỂM trước khi xuất: using đủ; tên type/method khớp giữa các file; không dùng API Unity không tồn tại.
+ĐỊNH DẠNG ĐẦU RA (chỉ cấu trúc này):
+=== FILE: Assets/Scripts/<Module>/<Tên>.cs ===
+<mã>
+=== END FILE ===
+(block cuối: === FILE: Assets/Tests/EditMode/<Tên>Tests.cs ===)
+
+GameState = { int prestige, allies, stability, control; HashSet<string> flags; Dictionary<string,string> choicesMade } // clamp 0..50
+TYPES_ĐÃ_CÓ (không sinh lại): {{TYPES_DA_CO}}
+Chỉ dùng SPEC ứng với SYSTEM_NAME:
+
+SPEC GridSystem: enum TerrainType {Plain,Road,Forest,Hill,Mountain,River,Bridge,Village,Fort,Swamp}; enum MoveClass {Foot,Horse,Elephant}. Lớp thuần Grid (12×10): TerrainType[] tiles, int[] unitAt (-1 = trống). API: InBounds, Index(x,y), MoveCost(TerrainType, MoveClass) (bảng từ GameConfig; Mountain/River bất khả thi), FillReachable(origin, mov, MoveClass, List<Vector2Int> out) (Dijkstra, buffer cấp trước), TryFindPath(a, b, MoveClass, List<Vector2Int> path) (A*), FillAttackRange(origin, minR, maxR, List<Vector2Int> out) (Manhattan), static Grid FromMapData(BattleMapData) đọc rows[] theo ký tự P R F H M W B V K S. TerrainBonus(TerrainType) → {def, avoid}.
+SPEC TurnSystem: enum TurnPhase {Player, Enemy, Ally}; UnitTurnState {Ready, Moved, Acted, Done}. Lớp thuần TurnManager: StartBattle(units, turnLimit, reinforcements), EndPhase(), event OnPhaseStart/OnPhaseEnd/OnTurnChanged, kích hoạt quân tiếp viện đầu lượt N, kiểm tra thua theo turnLimit và loseConditions. Interface IEnemyAI { AIAction Decide(Unit u, Grid g, IReadOnlyList<Unit> all); } + 4 hành vi: aggressive, guard, hold_until_turn, patrol. Wrapper TurnController : MonoBehaviour.
+SPEC CombatSystem: CombatCalculator tĩnh thuần: Forecast(attacker, defender, terrain, weapon) → CombatForecast {hitPct, dmg, critPct, doubles}; Resolve(forecast, IRandom) → CombatResult. Công thức mặc định (đặt trong GameConfig): hit = clamp(skl*2 + lck/2 + weapon.hit − (def.spd*2 + def.lck/2 + terrain.avoid), 0, 100); dmg = max(0, str + weapon.might + triangle − (def + terrain.def)); crit = skl/2 + weapon.crit − def.lck; đánh đôi khi chênh spd ≥ 4. Tam giác vũ khí [HƯ CẤU]: Giáo > Đao > Phủ > Giáo (±1 might, ±10 hit). Không phụ thuộc UI.
+SPEC ChoiceSystem: ChoiceService thuần: Load(ChoiceMatrix), Apply(choiceId, optionId, GameState) → ChoiceOutcome {nextSceneId, deltas, flagsSet}. Clamp 0..50 sau từng lần cộng. Chặn áp dụng lần 2 (kiểm choicesMade). Ghi nhật ký lựa chọn. Ném ChoiceException nếu id sai. Event OnChoiceApplied. Tương thích save (schema_version).
+SPEC EndingEvaluator: hàm thuần EvaluateEnding(GameState, EndingTable) → EndingResult {endingId, reasons[]}. Thứ tự: bad → good → neutral. Quy tắc đọc từ endings.json dạng object ({var, op, value} + all/any/always), KHÔNG eval chuỗi. Test NUnit phủ 11 đường đi mẫu của Phần 4.4.

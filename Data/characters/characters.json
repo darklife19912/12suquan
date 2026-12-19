@@ -1,0 +1,799 @@
+{
+  "schema_version": "1.0",
+  "characters": [
+    {
+      "id": "char_dinh_bo_linh",
+      "name": "Đinh Bộ Lĩnh",
+      "historicity": "SU_THUC",
+      "class_archetype": "Lord",
+      "fe_reference": "Vai trò Lord trẻ gánh vận nước (chỉ định hướng, không dùng trong text)",
+      "viet_identity": "Người động Hoa Lư; thủ lĩnh địa phương gắn với cờ lau, voi, thuyền",
+      "personality_core": [
+        "quyết đoán",
+        "trọng người hiền",
+        "thực tế"
+      ],
+      "motivation": "Dẹp loạn sứ quân, thống nhất giang sơn, dựng nền độc lập bền vững",
+      "voice_tone": {
+        "register": "trang trọng, dứt khoát",
+        "sentence_style": "câu ngắn, ra lệnh rõ; ít hoa mỹ",
+        "speech_habits": [
+          "xưng 'ta'",
+          "hỏi ý kiến trước khi quyết"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_nguyen_bac": "Nguyễn công / bác",
+          "char_dinh_lien": "con"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Thủ lĩnh Hoa Lư",
+        "act_02": "Thủ lĩnh Hoa Lư",
+        "act_03": "Vạn Thắng Vương",
+        "act_04": "Vạn Thắng Vương",
+        "act_05": "Hoàng đế (968)"
+      },
+      "relations": [
+        {
+          "target_id": "char_nguyen_bac",
+          "type": "cố vấn",
+          "trust": 3,
+          "address_as": "bác",
+          "note": "CAN_KIEM_CHUNG: vai trò chính xác"
+        },
+        {
+          "target_id": "char_dinh_lien",
+          "type": "con trai",
+          "trust": 3,
+          "address_as": "con",
+          "note": "SU_THUC: là con; tuổi CAN_KIEM_CHUNG"
+        }
+      ],
+      "stats": {
+        "hp": 24,
+        "str": 8,
+        "skl": 7,
+        "spd": 7,
+        "lck": 6,
+        "def": 6,
+        "res": 3,
+        "mov": 5,
+        "growth": {
+          "hp": 70,
+          "str": 50,
+          "skl": 45,
+          "spd": 45,
+          "lck": 40,
+          "def": 35,
+          "res": 25
+        }
+      },
+      "skills": [
+        "skill_co_lau_tap_tran",
+        "skill_uy_linh"
+      ],
+      "join_chapter": null,
+      "notes_history": "SU_THUC: dẹp loạn 12 sứ quân, 968 xưng đế, quốc hiệu Đại Cồ Việt, đóng đô Hoa Lư. TRUYEN_THUYET: cờ lau tập trận. HU_CAU: chỉ số, kỹ năng, thoại."
+    },
+    {
+      "id": "char_nguyen_bac",
+      "name": "Nguyễn Bặc",
+      "historicity": "SU_THUC",
+      "class_archetype": "Mentor",
+      "fe_reference": "Vai trò tướng lão thành dẫn dắt (chỉ định hướng)",
+      "viet_identity": "Gia thần trung nghĩa vùng Hoa Lư; trọng lễ nghĩa",
+      "personality_core": [
+        "điềm đạm",
+        "trung nghĩa",
+        "cẩn trọng"
+      ],
+      "motivation": "Phò chủ dẹp loạn, giữ kỷ cương quân ngũ",
+      "voice_tone": {
+        "register": "từ tốn, nghiêm cẩn",
+        "sentence_style": "câu vừa, hay dẫn việc xưa; khuyên can thẳng",
+        "speech_habits": [
+          "gọi chủ 'chủ công'",
+          "mở lời bằng 'xin cho phép thần nói'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "chủ công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Gia thần",
+        "act_02": "Cố vấn quân sự",
+        "act_03": "Đại tướng",
+        "act_04": "Đại tướng",
+        "act_05": "Trọng thần"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "chủ",
+          "trust": 3,
+          "address_as": "chủ công",
+          "note": "CAN_KIEM_CHUNG: thời điểm gia nhập"
+        }
+      ],
+      "stats": {
+        "hp": 30,
+        "str": 9,
+        "skl": 8,
+        "spd": 5,
+        "lck": 5,
+        "def": 8,
+        "res": 4,
+        "mov": 5,
+        "growth": {
+          "hp": 75,
+          "str": 45,
+          "skl": 40,
+          "spd": 25,
+          "lck": 35,
+          "def": 45,
+          "res": 30
+        }
+      },
+      "skills": [
+        "skill_tran_phap_vung"
+      ],
+      "join_chapter": "ch_a1_02",
+      "notes_history": "SU_THUC: là công thần nhà Đinh. HU_CAU: tính cách, chỉ số. CAN_KIEM_CHUNG: vai trò từng giai đoạn."
+    },
+    {
+      "id": "char_dinh_dien",
+      "name": "Đinh Điền",
+      "historicity": "SU_THUC",
+      "class_archetype": "Brave Companion",
+      "fe_reference": "Vai trò chiến hữu dũng mãnh (chỉ định hướng)",
+      "viet_identity": "Hào kiệt vùng Hoa Lư; tính thẳng, giỏi cưỡi voi",
+      "personality_core": [
+        "nóng nảy",
+        "trung thành",
+        "thẳng thắn"
+      ],
+      "motivation": "Lập công danh dưới cờ chủ, đánh đâu thắng đó",
+      "voice_tone": {
+        "register": "sôi nổi, mộc mạc",
+        "sentence_style": "câu cụt, hay nói 'đánh trước tính sau'",
+        "speech_habits": [
+          "hay thề 'có trời chứng giám'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "chủ công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Hào kiệt",
+        "act_02": "Tiên phong",
+        "act_03": "Tiên phong",
+        "act_04": "Đại tướng",
+        "act_05": "Trọng thần"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "chủ",
+          "trust": 3,
+          "address_as": "chủ công",
+          "note": "CAN_KIEM_CHUNG: thời điểm gia nhập"
+        }
+      ],
+      "stats": {
+        "hp": 28,
+        "str": 10,
+        "skl": 6,
+        "spd": 6,
+        "lck": 4,
+        "def": 6,
+        "res": 2,
+        "mov": 5,
+        "growth": {
+          "hp": 80,
+          "str": 55,
+          "skl": 35,
+          "spd": 35,
+          "lck": 30,
+          "def": 30,
+          "res": 15
+        }
+      },
+      "skills": [
+        "skill_xung_tran"
+      ],
+      "join_chapter": "ch_a1_03",
+      "notes_history": "SU_THUC: có mặt thời Đinh. HU_CAU: tính cách, chỉ số. CAN_KIEM_CHUNG: chi tiết tiểu sử."
+    },
+    {
+      "id": "char_le_hoan",
+      "name": "Lê Hoàn",
+      "historicity": "SU_THUC",
+      "class_archetype": "Tactician",
+      "fe_reference": "Vai trò quân sư trẻ tài năng (chỉ định hướng)",
+      "viet_identity": "Thanh niên vùng đất Ái Châu/Thanh Hoá theo truyền thống sử; giỏi mưu lược",
+      "personality_core": [
+        "sắc sảo",
+        "kín tiếng",
+        "thực dụng"
+      ],
+      "motivation": "Lập công, học binh pháp, thấy rõ cục diện trước người khác",
+      "voice_tone": {
+        "register": "lạnh tĩnh, chính xác",
+        "sentence_style": "câu gọn, hay đặt câu hỏi dẫn",
+        "speech_habits": [
+          "nói 'xét thế trận'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "chủ công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Thanh niên",
+        "act_02": "Tham mưu",
+        "act_03": "Tham mưu",
+        "act_04": "Đại tướng",
+        "act_05": "Trọng thần"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "chủ",
+          "trust": 2,
+          "address_as": "chủ công",
+          "note": "CAN_KIEM_CHUNG: thời điểm và cách gia nhập"
+        }
+      ],
+      "stats": {
+        "hp": 22,
+        "str": 6,
+        "skl": 9,
+        "spd": 8,
+        "lck": 6,
+        "def": 4,
+        "res": 6,
+        "mov": 5,
+        "growth": {
+          "hp": 60,
+          "str": 35,
+          "skl": 55,
+          "spd": 50,
+          "lck": 40,
+          "def": 25,
+          "res": 40
+        }
+      },
+      "skills": [
+        "skill_mieu_toan"
+      ],
+      "join_chapter": "ch_a2_01",
+      "notes_history": "SU_THUC: nhân vật lịch sử thời Đinh. HU_CAU: giai đoạn xuất hiện, tính cách. CAN_KIEM_CHUNG: vai trò thời dẹp loạn."
+    },
+    {
+      "id": "char_dinh_lien",
+      "name": "Đinh Liễn",
+      "historicity": "SU_THUC",
+      "class_archetype": "Young Cavalier",
+      "fe_reference": "Vai trò kỵ binh trẻ, con chủ tướng (chỉ định hướng)",
+      "viet_identity": "Con trai thủ lĩnh Hoa Lư; sớm quen binh mã",
+      "personality_core": [
+        "hăng hái",
+        "hiếu thảo",
+        "ham chứng tỏ"
+      ],
+      "motivation": "Chứng tỏ mình xứng đáng với cha",
+      "voice_tone": {
+        "register": "nhanh, hăng",
+        "sentence_style": "câu ngắn, hay dùng câu cảm",
+        "speech_habits": [
+          "gọi cha là 'phụ thân'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "phụ thân"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Công tử",
+        "act_02": "Kỵ tướng",
+        "act_03": "Kỵ tướng",
+        "act_04": "Kỵ tướng",
+        "act_05": "Thân vương"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "cha",
+          "trust": 3,
+          "address_as": "phụ thân",
+          "note": "SU_THUC: là cha con"
+        }
+      ],
+      "stats": {
+        "hp": 22,
+        "str": 7,
+        "skl": 7,
+        "spd": 8,
+        "lck": 5,
+        "def": 4,
+        "res": 3,
+        "mov": 7,
+        "growth": {
+          "hp": 65,
+          "str": 45,
+          "skl": 45,
+          "spd": 50,
+          "lck": 40,
+          "def": 25,
+          "res": 25
+        }
+      },
+      "skills": [
+        "skill_ky_xung"
+      ],
+      "join_chapter": "ch_a1_03",
+      "notes_history": "SU_THUC: con trai Đinh Bộ Lĩnh. CAN_KIEM_CHUNG: tuổi, vai trò lúc dẹp loạn. HU_CAU: tính cách, chỉ số."
+    },
+    {
+      "id": "char_tran_lam",
+      "name": "Trần Lãm",
+      "historicity": "SU_THUC",
+      "class_archetype": "Rival General",
+      "fe_reference": "Vai trò tướng đối địch lão luyện rồi quy phục (chỉ định hướng)",
+      "viet_identity": "Sứ quân Bố Hải Khẩu, vùng cửa sông ven biển; kinh nghiệm thuỷ chiến",
+      "personality_core": [
+        "điềm đạm",
+        "trọng nghĩa",
+        "thận trọng"
+      ],
+      "motivation": "Giữ đất, giữ danh, chọn người đáng theo",
+      "voice_tone": {
+        "register": "chậm rãi, chững chạc",
+        "sentence_style": "câu dài vừa, hay ví von sông nước",
+        "speech_habits": [
+          "hay nói 'nước chảy chỗ trũng'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "hiền điệt (nếu kết nghĩa) / Đinh công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Sứ quân",
+        "act_02": "Sứ quân",
+        "act_03": "Đồng minh/Đối thủ",
+        "act_04": "Trọng thần",
+        "act_05": "Công thần"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "đối trọng/đồng minh",
+          "trust": 1,
+          "address_as": "Đinh công",
+          "note": "TRUYEN_THUYET: chuyện nhận con nuôi; chỉ dùng khi chọn nhánh kết nghĩa"
+        }
+      ],
+      "stats": {
+        "hp": 30,
+        "str": 9,
+        "skl": 8,
+        "spd": 6,
+        "lck": 5,
+        "def": 8,
+        "res": 4,
+        "mov": 5,
+        "growth": {
+          "hp": 70,
+          "str": 40,
+          "skl": 40,
+          "spd": 30,
+          "lck": 35,
+          "def": 40,
+          "res": 30
+        }
+      },
+      "skills": [
+        "skill_thuy_chien",
+        "skill_tran_giu"
+      ],
+      "join_chapter": "ch_a2_01",
+      "notes_history": "SU_THUC: sứ quân Bố Hải Khẩu. TRUYEN_THUYET: kết nghĩa/nhận con nuôi. HU_CAU: tính cách, chỉ số."
+    },
+    {
+      "id": "char_pham_bach_ho",
+      "name": "Phạm Bạch Hổ",
+      "historicity": "SU_THUC",
+      "class_archetype": "Rival General",
+      "fe_reference": "Vai trò tướng đối địch cứng cỏi (chỉ định hướng)",
+      "viet_identity": "Sứ quân Đằng Châu; vùng đồng bằng sông nước",
+      "personality_core": [
+        "cứng rắn",
+        "tự tôn",
+        "thực tế"
+      ],
+      "motivation": "Giữ địa bàn, chỉ phục kẻ mạnh hơn",
+      "voice_tone": {
+        "register": "gằn, ngắn",
+        "sentence_style": "câu cụt, hay thách thức",
+        "speech_habits": [
+          "hay hỏi 'ngươi lấy gì phục ta?'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "ngươi"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Sứ quân",
+        "act_02": "Sứ quân",
+        "act_03": "Đối thủ",
+        "act_04": "Quy phục",
+        "act_05": "Công thần"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "đối thủ",
+          "trust": 0,
+          "address_as": "ngươi",
+          "note": "CAN_KIEM_CHUNG: quá trình quy phục"
+        }
+      ],
+      "stats": {
+        "hp": 28,
+        "str": 9,
+        "skl": 7,
+        "spd": 6,
+        "lck": 4,
+        "def": 8,
+        "res": 3,
+        "mov": 5,
+        "growth": {
+          "hp": 70,
+          "str": 45,
+          "skl": 40,
+          "spd": 30,
+          "lck": 30,
+          "def": 40,
+          "res": 25
+        }
+      },
+      "skills": [
+        "skill_ho_vay"
+      ],
+      "join_chapter": "ch_a2_02",
+      "notes_history": "SU_THUC: sứ quân Đằng Châu. HU_CAU: tính cách, chỉ số, diễn biến."
+    },
+    {
+      "id": "char_do_canh_thac",
+      "name": "Đỗ Cảnh Thạc",
+      "historicity": "SU_THUC",
+      "class_archetype": "Scheming Warlord",
+      "fe_reference": "Vai trò sứ quân mưu mô thủ thành (chỉ định hướng)",
+      "viet_identity": "Sứ quân Đỗ Động Giang; dựa thành luỹ, ruộng nước",
+      "personality_core": [
+        "mưu mô",
+        "kiêu hãnh",
+        "bảo thủ"
+      ],
+      "motivation": "Giữ thành, giữ danh dự, không chịu cúi đầu trước kẻ thấp vế",
+      "voice_tone": {
+        "register": "lạnh, mỉa mai",
+        "sentence_style": "câu dài, nhiều ẩn ý",
+        "speech_habits": [
+          "hay nói 'thành này là của ta'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "tiểu tử Hoa Lư"
+        }
+      },
+      "title_by_act": {
+        "act_01": "Sứ quân",
+        "act_02": "Sứ quân",
+        "act_03": "Đối thủ then chốt",
+        "act_04": "Bại/Quy phục",
+        "act_05": "—"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "đối thủ",
+          "trust": -1,
+          "address_as": "tiểu tử Hoa Lư",
+          "note": "HU_CAU: thái độ"
+        }
+      ],
+      "stats": {
+        "hp": 34,
+        "str": 10,
+        "skl": 8,
+        "spd": 6,
+        "lck": 5,
+        "def": 10,
+        "res": 4,
+        "mov": 4,
+        "growth": {
+          "hp": 75,
+          "str": 45,
+          "skl": 40,
+          "spd": 30,
+          "lck": 30,
+          "def": 50,
+          "res": 30
+        }
+      },
+      "skills": [
+        "skill_thanh_luy",
+        "skill_ly_gian"
+      ],
+      "join_chapter": "ch_a3_01",
+      "notes_history": "SU_THUC: sứ quân Đỗ Động Giang. HU_CAU: tính cách, chỉ số, kỹ năng, cách đánh."
+    },
+    {
+      "id": "char_ngo_xuong_xi",
+      "name": "Ngô Xương Xí",
+      "historicity": "SU_THUC",
+      "class_archetype": "Proud Remnant",
+      "fe_reference": "Vai trò hậu duệ danh gia kiêu hãnh (chỉ định hướng)",
+      "viet_identity": "Hậu duệ họ Ngô, sứ quân Bình Kiều",
+      "personality_core": [
+        "tự hào dòng dõi",
+        "nặng danh dự",
+        "do dự"
+      ],
+      "motivation": "Giữ danh dòng Ngô, không để mất gốc",
+      "voice_tone": {
+        "register": "trang nghiêm, buồn",
+        "sentence_style": "câu dài, hay nhắc tiên nhân",
+        "speech_habits": [
+          "nhắc 'tiên quân'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "Đinh công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "—",
+        "act_02": "—",
+        "act_03": "—",
+        "act_04": "Sứ quân Bình Kiều",
+        "act_05": "—"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "đối thủ/khả quy phục",
+          "trust": 0,
+          "address_as": "Đinh công",
+          "note": "CAN_KIEM_CHUNG: diễn biến quy phục"
+        }
+      ],
+      "stats": {
+        "hp": 26,
+        "str": 8,
+        "skl": 7,
+        "spd": 6,
+        "lck": 5,
+        "def": 6,
+        "res": 5,
+        "mov": 5,
+        "growth": {
+          "hp": 65,
+          "str": 40,
+          "skl": 40,
+          "spd": 35,
+          "lck": 35,
+          "def": 35,
+          "res": 35
+        }
+      },
+      "skills": [
+        "skill_dong_ngo"
+      ],
+      "join_chapter": "ch_a4_01",
+      "notes_history": "SU_THUC: sứ quân Bình Kiều, thuộc họ Ngô. HU_CAU: tính cách; lựa chọn Hồi 4."
+    },
+    {
+      "id": "char_ngo_nhat_khanh",
+      "name": "Ngô Nhật Khánh",
+      "historicity": "SU_THUC",
+      "class_archetype": "Proud Remnant",
+      "fe_reference": "Vai trò tướng sa cơ kiêu ngạo (chỉ định hướng)",
+      "viet_identity": "Sứ quân Đường Lâm, gắn với vùng Sơn Tây",
+      "personality_core": [
+        "kiêu ngạo",
+        "bất mãn",
+        "có tài"
+      ],
+      "motivation": "Lấy lại vị thế họ Ngô",
+      "voice_tone": {
+        "register": "gắt, sắc",
+        "sentence_style": "câu sắc, hay mỉa",
+        "speech_habits": [
+          "nói 'họ Ngô ta'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "Đinh công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "—",
+        "act_02": "—",
+        "act_03": "Sứ quân",
+        "act_04": "Sứ quân",
+        "act_05": "—"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "đối thủ",
+          "trust": -1,
+          "address_as": "Đinh công",
+          "note": "CAN_KIEM_CHUNG: các mối quan hệ, kết cục"
+        }
+      ],
+      "stats": {
+        "hp": 28,
+        "str": 9,
+        "skl": 8,
+        "spd": 8,
+        "lck": 4,
+        "def": 5,
+        "res": 4,
+        "mov": 6,
+        "growth": {
+          "hp": 65,
+          "str": 45,
+          "skl": 45,
+          "spd": 50,
+          "lck": 30,
+          "def": 30,
+          "res": 30
+        }
+      },
+      "skills": [
+        "skill_dong_ngo"
+      ],
+      "join_chapter": "ch_a3_02",
+      "notes_history": "SU_THUC: sứ quân Đường Lâm. CAN_KIEM_CHUNG: vai trò, kết cục. HU_CAU: tính cách, chỉ số."
+    },
+    {
+      "id": "char_duong_van_nga",
+      "name": "Dương Vân Nga",
+      "historicity": "CAN_KIEM_CHUNG",
+      "class_archetype": "Cleric",
+      "fe_reference": "Vai trò hỗ trợ hồi phục (chỉ định hướng)",
+      "viet_identity": "Người nữ vùng Hoa Lư thời Đinh theo sử; [HƯ CẤU] vai trò hỗ trợ sớm",
+      "personality_core": [
+        "điềm tĩnh",
+        "nhân hậu",
+        "sáng suốt"
+      ],
+      "motivation": "Giữ yên lòng quân dân, cứu người bị thương",
+      "voice_tone": {
+        "register": "nhẹ, ấm",
+        "sentence_style": "câu mềm, ngắn",
+        "speech_habits": [
+          "hay mở lời 'xin giữ bình tâm'"
+        ],
+        "forbidden_words": [
+          "ok",
+          "tuyệt vời",
+          "fan",
+          "cool",
+          "sếp"
+        ],
+        "address_as": {
+          "char_dinh_bo_linh": "bệ hạ/Đinh công"
+        }
+      },
+      "title_by_act": {
+        "act_01": "—",
+        "act_02": "—",
+        "act_03": "—",
+        "act_04": "Y sư hậu cần",
+        "act_05": "Hoàng hậu [HƯ CẤU: thời điểm]"
+      },
+      "relations": [
+        {
+          "target_id": "char_dinh_bo_linh",
+          "type": "thân cận",
+          "trust": 2,
+          "address_as": "Đinh công",
+          "note": "CAN_KIEM_CHUNG: thời điểm quen biết"
+        }
+      ],
+      "stats": {
+        "hp": 18,
+        "str": 2,
+        "skl": 5,
+        "spd": 6,
+        "lck": 8,
+        "def": 3,
+        "res": 8,
+        "mov": 5,
+        "growth": {
+          "hp": 55,
+          "str": 15,
+          "skl": 35,
+          "spd": 40,
+          "lck": 50,
+          "def": 20,
+          "res": 50
+        }
+      },
+      "skills": [
+        "skill_chua_thuong"
+      ],
+      "join_chapter": "ch_a4_01",
+      "notes_history": "CAN_KIEM_CHUNG: thời điểm xuất hiện. HU_CAU: toàn bộ vai trò trong 965–967 và chỉ số, kỹ năng."
+    }
+  ]
+}

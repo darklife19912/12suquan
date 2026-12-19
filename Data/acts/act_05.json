@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "act_05",
+  "title_vi": "Thống nhất lên ngôi",
+  "year_range": "967–968",
+  "year_range_certainty": "CAN_KIEM_CHUNG: chia mốc trong 965–967 là HU_CAU",
+  "chapters": [
+    "ch_a5_01",
+    "ch_a5_02",
+    "ch_a5_03"
+  ],
+  "choice_id": "choice_a5"
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "choices": [
+    {
+      "choice_id": "choice_a2",
+      "act_id": "act_02",
+      "historicity": "HU_CAU",
+      "options": [
+        {
+          "id": "A",
+          "effects": {
+            "prestige": 8,
+            "allies": 10,
+            "stability": 4,
+            "control": -2
+          },
+          "flags_set": [
+            "flag_a2_virtue"
+          ],
+          "next_scene": "sc_a2_03_05"
+        },
+        {
+          "id": "B",
+          "effects": {
+            "prestige": 5,
+            "allies": -4,
+            "stability": -3,
+            "control": 10
+          },
+          "flags_set": [
+            "flag_a2_force"
+          ],
+          "next_scene": "sc_a2_03_05"
+        },
+        {
+          "id": "C",
+          "effects": {
+            "prestige": 2,
+            "allies": 12,
+            "stability": 1,
+            "control": -5
+          },
+          "flags_set": [
+            "flag_a2_alliance"
+          ],
+          "next_scene": "sc_a2_03_05"
+        }
+      ]
+    },
+    {
+      "choice_id": "choice_a3",
+      "act_id": "act_03",
+      "historicity": "HU_CAU",
+      "options": [
+        {
+          "id": "A",
+          "effects": {
+            "prestige": 6,
+            "allies": 6,
+            "stability": 8,
+            "control": -2
+          },
+          "flags_set": [
+            "flag_a3_mercy"
+          ],
+          "next_scene": "sc_a3_03_05"
+        },
+        {
+          "id": "B",
+          "effects": {
+            "prestige": 4,
+            "allies": -6,
+            "stability": -5,
+            "control": 10
+          },
+          "flags_set": [
+            "flag_a3_terror"
+          ],
+          "next_scene": "sc_a3_03_05"
+        },
+        {
+          "id": "C",
+          "effects": {
+            "prestige": 2,
+            "allies": 2,
+            "stability": 4,
+            "control": 4
+          },
+          "flags_set": [
+            "flag_a3_resettle"
+          ],
+          "next_scene": "sc_a3_03_05"
+        }
+      ]
+    },
+    {
+      "choice_id": "choice_a4",
+      "act_id": "act_04",
+      "historicity": "HU_CAU",
+      "options": [
+        {
+          "id": "A",
+          "effects": {
+            "prestige": 8,
+            "allies": 8,
+            "stability": 4,
+            "control": -4
+          },
+          "flags_set": [
+            "flag_a4_honor"
+          ],
+          "next_scene": "sc_a4_03_05"
+        },
+        {
+          "id": "B",
+          "effects": {
+            "prestige": 1,
+            "allies": -4,
+            "stability": -2,
+            "control": 10
+          },
+          "flags_set": [
+            "flag_a4_hostage"
+          ],
+          "next_scene": "sc_a4_03_05"
+        },
+        {
+          "id": "C",
+          "effects": {
+            "prestige": 3,
+            "allies": 4,
+            "stability": 3,
+            "control": 1
+          },
+          "flags_set": [
+            "flag_a4_autonomy"
+          ],
+          "next_scene": "sc_a4_03_05"
+        }
+      ]
+    },
+    {
+      "choice_id": "choice_a5",
+      "act_id": "act_05",
+      "historicity": "HU_CAU",
+      "options": [
+        {
+          "id": "A",
+          "effects": {
+            "prestige": 4,
+            "allies": 8,
+            "stability": 4,
+            "control": -6
+          },
+          "flags_set": [
+            "flag_a5_enfeoff"
+          ],
+          "next_scene": "sc_a5_01_05"
+        },
+        {
+          "id": "B",
+          "effects": {
+            "prestige": 4,
+            "allies": -6,
+            "stability": -6,
+            "control": 14
+          },
+          "flags_set": [
+            "flag_a5_centralize"
+          ],
+          "next_scene": "sc_a5_01_05"
+        },
+        {
+          "id": "C",
+          "effects": {
+            "prestige": 3,
+            "allies": 3,
+            "stability": 4,
+            "control": 3
+          },
+          "flags_set": [
+            "flag_a5_balance"
+          ],
+          "next_scene": "sc_a5_01_05"
+        }
+      ]
+    }
+  ]
+}

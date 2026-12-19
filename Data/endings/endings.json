@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "order": [
+    "ending_bad",
+    "ending_good",
+    "ending_neutral"
+  ],
+  "endings": [
+    {
+      "id": "ending_bad",
+      "title_vi": "Bạo quyền, cô lập",
+      "historicity": "HU_CAU",
+      "rule": {
+        "any": [
+          {
+            "var": "allies",
+            "op": "<=",
+            "value": 8
+          },
+          {
+            "var": "stability",
+            "op": "<=",
+            "value": 8
+          },
+          {
+            "all": [
+              {
+                "var": "control",
+                "op": ">=",
+                "value": 40
+              },
+              {
+                "var": "allies",
+                "op": "<",
+                "value": 15
+              }
+            ]
+          }
+        ]
+      },
+      "epilogue_vi": "Đinh Bộ Lĩnh xưng đế ở Hoa Lư, nhưng tướng sĩ xa lánh, lòng dân ngờ vực; bóng tối nội bộ đã nhen ngay từ buổi đầu dựng nước. [HƯ CẤU]"
+    },
+    {
+      "id": "ending_good",
+      "title_vi": "Thịnh yên, tướng sĩ đồng lòng",
+      "historicity": "HU_CAU",
+      "rule": {
+        "all": [
+          {
+            "var": "prestige",
+            "op": ">=",
+            "value": 24
+          },
+          {
+            "var": "allies",
+            "op": ">=",
+            "value": 20
+          },
+          {
+            "var": "stability",
+            "op": ">=",
+            "value": 16
+          },
+          {
+            "var": "control",
+            "op": ">=",
+            "value": 6
+          }
+        ]
+      },
+      "epilogue_vi": "Đại Cồ Việt dựng nền vững chắc: công thần đồng lòng, dân yên nghiệp ruộng, Hoa Lư rạng danh. [HƯ CẤU]"
+    },
+    {
+      "id": "ending_neutral",
+      "title_vi": "Dựng nước, nền móng mong manh",
+      "historicity": "HU_CAU",
+      "rule": {
+        "always": true
+      },
+      "epilogue_vi": "Đại Cồ Việt đã thành, nhưng quyền lực và lòng người chưa thật cân bằng; những mối lo âm thầm còn đó. [HƯ CẤU]"
+    }
+  ]
+}

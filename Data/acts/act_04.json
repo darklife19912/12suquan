@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "act_04",
+  "title_vi": "Thu phục tàn dư nhà Ngô",
+  "year_range": "967",
+  "year_range_certainty": "CAN_KIEM_CHUNG: chia mốc trong 965–967 là HU_CAU",
+  "chapters": [
+    "ch_a4_01",
+    "ch_a4_02",
+    "ch_a4_03"
+  ],
+  "choice_id": "choice_a4"
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "global_rules": [
+    "Không viết sự kiện sau 968 ngoài đoạn hậu vận HU_CAU của kết thúc.",
+    "Không dùng súng đạn, tiền giấy, chữ quốc ngữ, thuật ngữ hiện đại.",
+    "Mọi chi tiết ngoài anchors phải gắn HU_CAU hoặc CAN_KIEM_CHUNG.",
+    "Không đảo thứ tự: 944 → 965 → 965–967 → 968."
+  ],
+  "anchors": [
+    {
+      "id": "anc_938",
+      "year": "938",
+      "text_vi": "Ngô Quyền đại thắng quân Nam Hán trên sông Bạch Đằng.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư",
+      "use": "bối cảnh"
+    },
+    {
+      "id": "anc_939",
+      "year": "939",
+      "text_vi": "Ngô Quyền xưng vương, đóng đô Cổ Loa.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư",
+      "use": "bối cảnh"
+    },
+    {
+      "id": "anc_944",
+      "year": "944",
+      "text_vi": "Ngô Quyền mất; Dương Tam Kha cướp ngôi, nhà Ngô suy yếu, mầm loạn sứ quân.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư",
+      "use": "act_01"
+    },
+    {
+      "id": "anc_960",
+      "year": "960",
+      "text_vi": "Nhà Tống được lập ở phương Bắc.",
+      "certainty": "SU_THUC",
+      "source_note": "Sử Trung Quốc",
+      "use": "act_05 (bối cảnh ngoại bang)"
+    },
+    {
+      "id": "anc_965",
+      "year": "965",
+      "text_vi": "Ngô Xương Văn mất; loạn 12 sứ quân lên cao điểm.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư (nguyên nhân cái chết: không dùng, CAN_KIEM_CHUNG)",
+      "use": "act_02"
+    },
+    {
+      "id": "anc_965_967",
+      "year": "965",
+      "year_end": "967",
+      "text_vi": "Giai đoạn loạn 12 sứ quân và Đinh Bộ Lĩnh dẹp loạn, hoàn tất khoảng năm 967.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư; chi tiết từng trận là HU_CAU",
+      "use": "act_02..act_04"
+    },
+    {
+      "id": "anc_968",
+      "year": "968",
+      "text_vi": "Đinh Bộ Lĩnh lên ngôi Hoàng đế, đặt quốc hiệu Đại Cồ Việt, đóng đô Hoa Lư.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư",
+      "use": "act_05"
+    },
+    {
+      "id": "anc_12_su_quan",
+      "year": "965",
+      "year_end": "967",
+      "text_vi": "Mười hai sứ quân: Ngô Xương Xí (Bình Kiều), Kiều Công Hãn (Phong Châu), Nguyễn Khoan (Tam Đái), Ngô Nhật Khánh (Đường Lâm), Lý Khuê (Siêu Loại), Nguyễn Thủ Tiệp (Tiên Du), Lữ Đường (Tế Giang), Nguyễn Siêu (Tây Phù Liệt), Kiều Thuận (Hồi Hồ), Phạm Bạch Hổ (Đằng Châu), Trần Lãm (Bố Hải Khẩu), Đỗ Cảnh Thạc (Đỗ Động Giang).",
+      "certainty": "SU_THUC",
+      "source_note": "Danh sách theo sử cũ; một số địa danh/nhân vật còn tranh luận",
+      "use": "tham chiếu địa bàn"
+    },
+    {
+      "id": "anc_hoa_lu",
+      "year": "968",
+      "text_vi": "Hoa Lư (Ninh Bình) là căn cứ của Đinh Bộ Lĩnh và là kinh đô nhà Đinh.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư",
+      "use": "toàn game"
+    },
+    {
+      "id": "anc_dinh_lien",
+      "year": "965",
+      "year_end": "968",
+      "text_vi": "Đinh Liễn là con trai Đinh Bộ Lĩnh.",
+      "certainty": "SU_THUC",
+      "source_note": "Đại Việt sử ký toàn thư; tuổi và vai trò thời dẹp loạn: CAN_KIEM_CHUNG",
+      "use": "nhân vật"
+    },
+    {
+      "id": "anc_co_lau",
+      "year": "944",
+      "text_vi": "Chuyện Đinh Bộ Lĩnh chăn trâu, lấy bông lau làm cờ tập trận.",
+      "certainty": "TRUYEN_THUYET",
+      "source_note": "Truyền thuyết dân gian, không phải sử chép chắc chắn",
+      "use": "act_01"
+    },
+    {
+      "id": "anc_tran_lam_con_nuoi",
+      "year": "965",
+      "text_vi": "Trần Lãm nhận Đinh Bộ Lĩnh làm con nuôi.",
+      "certainty": "TRUYEN_THUYET",
+      "source_note": "Truyền thuyết/dã sử; chỉ dùng ở nhánh kết nghĩa (choice_a2 A)",
+      "use": "act_02"
+    },
+    {
+      "id": "anc_van_thang_vuong",
+      "year": "965",
+      "text_vi": "Tôn hiệu 'Vạn Thắng Vương' gắn với Đinh Bộ Lĩnh; thời điểm chính xác chưa chắc.",
+      "certainty": "CAN_KIEM_CHUNG",
+      "source_note": "Cần đối chiếu nguồn sử",
+      "use": "act_03+"
+    }
+  ]
+}

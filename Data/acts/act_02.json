@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "act_02",
+  "title_vi": "Liên kết Trần Lãm",
+  "year_range": "965–966",
+  "year_range_certainty": "CAN_KIEM_CHUNG: chia mốc trong 965–967 là HU_CAU",
+  "chapters": [
+    "ch_a2_01",
+    "ch_a2_02",
+    "ch_a2_03"
+  ],
+  "choice_id": "choice_a2"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "act_01",
+  "title_vi": "Hoa Lư khởi nghiệp",
+  "year_range": "944–965",
+  "year_range_certainty": "CAN_KIEM_CHUNG: chia mốc trong 965–967 là HU_CAU",
+  "chapters": [
+    "ch_a1_01",
+    "ch_a1_02",
+    "ch_a1_03"
+  ],
+  "choice_id": null
+}

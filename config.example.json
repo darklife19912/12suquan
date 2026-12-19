@@ -1,0 +1,78 @@
+{
+  "_ghi_chu": "Sao chép file này thành config.json rồi sửa. Đường dẫn tương đối tính từ thư mục dự án (paths.project_root).",
+  "project": {
+    "name": "DaiCoViet",
+    "title": "Đại Cồ Việt — Vạn Thắng Vương"
+  },
+  "paths": {
+    "project_root": ".",
+    "data": "Data",
+    "prompts": "Prompts",
+    "workspace": "Workspace",
+    "unity_project": "UnityProject",
+    "source_text": "Kịch bản.txt"
+  },
+  "qwen": {
+    "_ghi_chu": "runtime_dir tương đối tính từ project_root; server_exe và model_path tương đối tính từ runtime_dir.",
+    "mode": "api",
+    "runtime_dir": "../../Qwen_Runtime",
+    "server_exe": "llama-server.exe",
+    "model_path": "",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "endpoint": "",
+    "ctx_size": 16384,
+    "gpu_layers": 99,
+    "parallel_slots": 1,
+    "extra_args": [],
+    "command_override": [],
+    "model": "qwen4-35b-a3b",
+    "api_key": "",
+    "temperature": 0.3,
+    "max_tokens": 8192,
+    "send_reasoning": true,
+    "reasoning_param": "reasoning_effort",
+    "json_mode": true,
+    "timeouts": {
+      "health": 2,
+      "startup": 180,
+      "generate": 600
+    }
+  },
+  "pipeline": {
+    "max_llm_parallel": 1,
+    "max_cpu_parallel": 4,
+    "max_retries": 3,
+    "autosave_sec": 30,
+    "effort": {
+      "s1_lore": "high",
+      "s2_narrative": "high",
+      "s2_key_scene": "xhigh",
+      "s3_map": "high",
+      "s5_code": "high",
+      "s6_schema": "low",
+      "s6_history": "xhigh",
+      "fix": "high"
+    }
+  },
+  "art": {
+    "backend": "pillow",
+    "portrait_size": 256,
+    "token_size": 128
+  },
+  "unity": {
+    "exe": "",
+    "build_method": "BuildScript.BuildAndroid",
+    "timeout_sec": 3600
+  },
+  "claude": {
+    "bundle_dir": "Workspace/claude_bundles",
+    "max_error_rows": 15,
+    "max_excerpt_lines": 40
+  },
+  "ui": {
+    "theme": "dark",
+    "min_width": 1440,
+    "min_height": 900
+  }
+}

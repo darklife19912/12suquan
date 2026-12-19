@@ -1,0 +1,11 @@
+[reasoning_effort: high] [Đầu ra: 1 object JSON Character]
+
+NHIỆM VỤ: lập hồ sơ MỘT nhân vật từ TRÍCH_ĐOẠN. Chỉ dùng thông tin trong TRÍCH_ĐOẠN và HISTORY_ANCHORS; phần còn lại là thiết kế gameplay và phải gắn [HƯ CẤU] trong notes_history.
+SCHEMA Character { id:string (GIỮ NGUYÊN), name, historicity:enum, class_archetype:(Lord|Mentor|Rival General|Scheming Warlord|Proud Remnant|Brave Companion|Tactician|Cleric|Young Cavalier), fe_reference:string (chỉ định hướng vai trò, KHÔNG nêu tên nhân vật/tác phẩm Fire Emblem), viet_identity:string, personality_core:string[3], motivation:string, voice_tone:{register, sentence_style, speech_habits:string[], forbidden_words:string[] (phải gồm: ok, tuyệt vời, fan, cool, sếp), address_as:{<id nhân vật>:string}}, title_by_act:{act_01..act_05:string}, relations:[{target_id, type, trust:int -3..3, address_as, note}], stats:{hp,str,skl,spd,lck,def,res,mov, growth:{hp,str,skl,spd,lck,def,res}}, skills:string[] (id dạng skill_xxx), join_chapter:string|null, notes_history:string (tách rõ SU_THUC / TRUYEN_THUYET / HU_CAU) }
+Ràng buộc: stats mức khởi đầu hợp lý (hp 18–34, các chỉ số khác 2–10, mov 4–7); target_id và address_as chỉ dùng id trong DANH_SÁCH_ID; join_chapter chỉ chọn trong DANH_SÁCH_CHƯƠNG hoặc null; không bịa quan hệ gia đình/chức tước ngoài TRÍCH_ĐOẠN.
+
+NHÂN VẬT: {{CHAR_ENTRY}}
+DANH_SÁCH_ID: {{ALL_IDS}}
+DANH_SÁCH_CHƯƠNG: {{CHAPTER_IDS}}
+HISTORY_ANCHORS: {{ANCHORS}}
+TRÍCH_ĐOẠN: {{EXCERPTS}}

@@ -1,0 +1,12 @@
+[reasoning_effort: high] [Đầu ra: 1 object JSON {"anchors":[...]}]
+
+NHIỆM VỤ: trích các MỐC LỊCH SỬ có trong VĂN_BẢN. Chỉ trích điều VĂN_BẢN NÊU RÕ; CẤM bổ sung từ kiến thức ngoài.
+Mỗi mốc: { id:/^anc_[a-z0-9_]+$/, year:"3–4 chữ số", year_end?:"3–4 chữ số", text_vi:string<=200 (diễn đạt lại ngắn gọn), certainty:(SU_THUC|TRUYEN_THUYET|CAN_KIEM_CHUNG), source_note:string, use:string (act_0X hoặc "bối cảnh"), evidence:"trích NGUYÊN VĂN <= 15 từ từ VĂN_BẢN" }
+Quy tắc:
+- Tình tiết gameplay/hư cấu (tính cách, trận cụ thể, chỉ số, lựa chọn) KHÔNG phải mốc lịch sử → bỏ.
+- Chuyện dân gian (cờ lau, nhận con nuôi…) → TRUYEN_THUYET. Không chắc → CAN_KIEM_CHUNG. Không có năm → bỏ.
+- Ba mốc 944, 965–967, 968 đã khoá sẵn; không cần lặp lại.
+- Không có mốc nào → {"anchors":[]}.
+
+VĂN_BẢN (đoạn {{CHUNK_INDEX}}/{{CHUNK_TOTAL}}):
+{{SOURCE_CHUNK}}

@@ -1,6 +1,9 @@
 [reasoning_effort khuyến nghị: high (xhigh nếu chương có nhánh/phản bộ)] [Đầu ra: 1 object JSON Chapter]
 
-NHIỆM VỤ: sinh MỘT file chương hoàn chỉnh. Thứ tự cảnh bắt buộc: intro → pre_battle → battle → post_battle → (choice nếu chương có choice_id).
+NHIỆM VỤ: sinh MỘT file chương hoàn chỉnh. Thứ tự cảnh bắt buộc:
+- Chương KHÔNG có choice: intro → pre_battle → battle → post_battle (4 cảnh, id đuôi _01.._04).
+- Chương CÓ choice: intro → pre_battle → battle → choice → post_battle (5 cảnh, id đuôi _01.._05); mọi options[].next_scene trỏ tới cảnh post_battle (đuôi _05); cảnh post_battle nêu hậu quả của lựa chọn.
+- scene.next: cảnh trước trỏ cảnh sau; cảnh choice và cảnh post_battle có next = null.
 Ràng buộc:
 - Mọi speaker phải thuộc CHARACTERS_ALLOWED hoặc là "narrator".
 - Nhân vật chỉ được nói nếu join_chapter <= chương hiện tại (hoặc là địch của chương).

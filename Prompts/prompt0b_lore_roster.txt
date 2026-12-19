@@ -1,0 +1,8 @@
+[reasoning_effort: high] [Đầu ra: 1 object JSON {"roster":[...]}]
+
+NHIỆM VỤ: liệt kê NHÂN VẬT CÓ TÊN RIÊNG xuất hiện trong VĂN_BẢN. CẤM tạo tên mới; gộp các cách viết khác nhau của cùng một người.
+Mỗi mục: { name:string (đúng như văn bản), historicity:(SU_THUC|TRUYEN_THUYET|CAN_KIEM_CHUNG|HU_CAU), role_vi:string<=80, faction:(player|ally|rival|neutral|other), evidence:"trích NGUYÊN VĂN <= 15 từ có tên người đó" }
+Quy tắc: nhân vật văn bản ghi là "hư cấu" → HU_CAU; có thật theo sử → SU_THUC; không chắc → CAN_KIEM_CHUNG. Không có ai → {"roster":[]}.
+
+VĂN_BẢN (đoạn {{CHUNK_INDEX}}/{{CHUNK_TOTAL}}):
+{{SOURCE_CHUNK}}

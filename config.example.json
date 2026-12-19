@@ -55,6 +55,10 @@
       "fix": "high"
     }
   },
+  "lore": {
+    "regenerate": false,
+    "chunk_chars": 6000
+  },
   "art": {
     "backend": "pillow",
     "portrait_size": 256,

@@ -1,0 +1,15 @@
+[reasoning_effort: high] [Đầu ra: 1 object JSON {"patch":[...]}]
+
+NHIỆM VỤ: sửa TỐI THIỂU các lỗi trong ĐOẠN_TRÍCH theo BẢNG_LỖI. KHÔNG viết lại cả đoạn, KHÔNG thêm sự kiện mới, KHÔNG đổi id, KHÔNG bịa lịch sử.
+Đầu ra đúng một object: {"patch":[{"op":"replace|add|remove","path":"/json/pointer","value":...}]}
+- path là JSON Pointer tính từ GỐC ĐỐI TƯỢNG (ĐOẠN_TRÍCH cho biết khoá/đường dẫn của từng phần).
+- Chỉ sửa chỗ có lỗi; giữ giọng nhân vật và nhãn historicity.
+- Câu thoại sau khi sửa phải <= 140 ký tự.
+- Nếu không thể sửa chỉ bằng patch → {"patch":[],"reason":"..."}.
+
+LOẠI_ĐỐI_TƯỢNG: {{KIND}}
+RÀNG_BUỘC: {{RULES}}
+BẢNG_LỖI:
+{{ISSUES}}
+ĐOẠN_TRÍCH (khoá là JSON Pointer):
+{{EXCERPT}}

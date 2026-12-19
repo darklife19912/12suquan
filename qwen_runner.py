@@ -61,6 +61,7 @@ DEFAULT_CONFIG = {
             "s3_map": "high", "s5_code": "high", "s6_schema": "low", "s6_history": "xhigh", "fix": "high"
         }
     },
+    "lore": {"regenerate": False, "chunk_chars": 6000},
     "art": {"backend": "pillow", "portrait_size": 256, "token_size": 128},
     "unity": {"exe": "", "build_method": "BuildScript.BuildAndroid", "timeout_sec": 3600},
     "claude": {"bundle_dir": "Workspace/claude_bundles", "max_error_rows": 15, "max_excerpt_lines": 40},

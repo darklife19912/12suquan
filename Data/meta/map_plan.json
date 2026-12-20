@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "note": "[HƯ CẤU] Kế hoạch gameplay từng map: độ khó, mục tiêu, boss, quân. Sửa tay được; MapAgent đọc file này.",
+  "classes": [
+    "Dân binh",
+    "Giáo binh",
+    "Đao binh",
+    "Phủ binh",
+    "Cung thủ",
+    "Nỏ thủ",
+    "Kỵ binh",
+    "Voi chiến",
+    "Thủy binh",
+    "Y sư",
+    "Hào trưởng",
+    "Chỉ huy"
+  ],
+  "maps": {
+    "map_a1_01": {
+      "historicity": "HU_CAU",
+      "difficulty": "easy",
+      "objective": {
+        "type": "rout"
+      },
+      "theme": "Cánh đồng lúa, bờ ruộng, bụi rậm quanh làng Hoa Lư; làng để quân cướp quấy phá",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_cuop"
+      ],
+      "player_extra_units": [
+        "unit_generic_dan_binh"
+      ],
+      "note": "Màn hướng dẫn: di chuyển, cận chiến, địa hình. Nhóm 5 dân binh đi cùng thủ lĩnh trẻ."
+    },
+    "map_a1_02": {
+      "historicity": "HU_CAU",
+      "difficulty": "easy",
+      "objective": {
+        "type": "kill_boss",
+        "params_hint": {
+          "boss_id": "unit_generic_hao_truong"
+        }
+      },
+      "theme": "Vùng núi đá vôi Hoa Lư, đường mòn hẹp, rừng thưa",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_hao_truong",
+        "unit_generic_dan_binh_dich"
+      ],
+      "player_extra_units": [
+        "unit_generic_dan_binh"
+      ],
+      "note": "Đánh nhóm hào trưởng không chịu quy phục; boss là hào trưởng phụ (unit_generic_hao_truong)."
+    },
+    "map_a1_03": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "defend_turns",
+        "params_hint": {
+          "turns": 8
+        }
+      },
+      "theme": "Căn cứ Hoa Lư dựa núi đá vôi, đồi thấp, luỹ đất",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_su_quan_nho",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [
+        "unit_generic_dan_binh"
+      ],
+      "note": "Phòng thủ trước một thế lực nhỏ; có địa hình phòng thủ cho quân ta."
+    },
+    "map_a2_01": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "escort",
+        "params_hint": {
+          "unit": "unit_generic_su_gia",
+          "goal": "một ô đích gần mép đối diện"
+        }
+      },
+      "theme": "Đường ven sông tới cửa biển Bố Hải Khẩu, bờ lau sậy, một cây cầu",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_quan_chan_duong",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [
+        "unit_generic_su_gia"
+      ],
+      "note": "Hộ tống sứ giả (unit_generic_su_gia) tới điểm đích phía đối diện."
+    },
+    "map_a2_02": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "kill_boss",
+        "params_hint": {
+          "boss_id": "char_pham_bach_ho"
+        }
+      },
+      "theme": "Đằng Châu: đồng bằng sông nước, ao hồ, cầu và bờ đê",
+      "boss": "char_pham_bach_ho",
+      "enemy_units": [
+        "unit_generic_thuy_binh",
+        "unit_generic_giao_binh"
+      ],
+      "player_extra_units": [],
+      "note": "Đối đầu Phạm Bạch Hổ; boss giữ ô gần cầu."
+    },
+    "map_a2_03": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "defend_turns",
+        "params_hint": {
+          "turns": 10
+        }
+      },
+      "theme": "Bố Hải Khẩu: cửa sông ven biển, bãi lầy, thuyền, bờ đê",
+      "boss": "",
+      "enemy_units": [
+        "unit_generic_quan_su_quan_lan_can",
+        "unit_generic_thuy_binh"
+      ],
+      "player_extra_units": [
+        "unit_generic_quan_bo_hai_khau"
+      ],
+      "note": "Giải vây cho Trần Lãm: giữ khu vực của ông (char_tran_lam là đồng minh, không phải địch)."
+    },
+    "map_a3_01": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "rout"
+      },
+      "theme": "Đỗ Động Giang: ruộng nước, thành luỹ, tiền đồn dọc bờ ruộng",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_linh_tien_don",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [],
+      "note": "Trinh sát và hạ các tiền đồn; giới thiệu cổng thành và tháp canh (feature gate)."
+    },
+    "map_a3_02": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "seize",
+        "params_hint": {
+          "tile": "một ô K (kho/cổng) phía địch"
+        }
+      },
+      "theme": "Ngoại thành Đỗ Động Giang về đêm: bờ ruộng, rừng tre, kho lương ngoài thành",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_linh_tuan_dem",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [],
+      "note": "Tập kích đêm chiếm kho lương/cổng phụ; ít quân địch hơn nhưng phục kích."
+    },
+    "map_a3_03": {
+      "historicity": "HU_CAU",
+      "difficulty": "hard",
+      "objective": {
+        "type": "kill_boss",
+        "params_hint": {
+          "boss_id": "char_do_canh_thac"
+        }
+      },
+      "theme": "Thành Đỗ Động Giang: tường thành, cổng, tháp canh, ruộng nước bao quanh",
+      "boss": "char_do_canh_thac",
+      "enemy_units": [
+        "unit_generic_linh_thanh",
+        "unit_generic_cung_thu",
+        "unit_generic_giao_binh"
+      ],
+      "player_extra_units": [],
+      "note": "Trận then chốt: boss đứng trong thành (K) được thưởng phòng thủ."
+    },
+    "map_a4_01": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "rout"
+      },
+      "theme": "Tây Hồ: mặt hồ, cầu phao, bãi lầy ven hồ, thuyền chiến",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_thuy_binh",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [],
+      "note": "Chiến đấu sông nước; cầu (B) là điểm nghẽn."
+    },
+    "map_a4_02": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "seize",
+        "params_hint": {
+          "tile": "một ô K trên đồi phía địch"
+        }
+      },
+      "theme": "Đất họ Ngô: làng, đồng, doanh trại cũ trên đồi",
+      "boss": "",
+      "enemy_units": [
+        "unit_generic_gia_binh_ho_ngo",
+        "unit_generic_giao_binh"
+      ],
+      "player_extra_units": [],
+      "note": "Chiếm doanh trại họ Ngô; char_ngo_xuong_xi giữ vị trí (ai: guard) và không bắt buộc diệt."
+    },
+    "map_a4_03": {
+      "historicity": "HU_CAU",
+      "difficulty": "hard",
+      "objective": {
+        "type": "kill_boss",
+        "params_hint": {
+          "boss_id": "char_ngo_nhat_khanh"
+        }
+      },
+      "theme": "Tây Hồ về cuối: bãi lầy, cầu phao, đồi ven hồ",
+      "boss": "char_ngo_nhat_khanh",
+      "enemy_units": [
+        "unit_generic_thuy_binh",
+        "unit_generic_giao_binh",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [],
+      "note": "Trận cuối dẹp loạn; boss là char_ngo_nhat_khanh. Địa hình hiểm."
+    },
+    "map_a5_01": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "rout"
+      },
+      "theme": "Hoa Lư thời củng cố: phố làng, luỹ, ruộng ngoại vi",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_loan_quan_nho"
+      ],
+      "player_extra_units": [],
+      "note": "Dẹp nổi loạn nhỏ trong và quanh Hoa Lư."
+    },
+    "map_a5_02": {
+      "historicity": "HU_CAU",
+      "difficulty": "normal",
+      "objective": {
+        "type": "defend_turns",
+        "params_hint": {
+          "turns": 10
+        }
+      },
+      "theme": "Biên giới phía Bắc: núi, rừng, đèo hẹp, đồn luỹ",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_toan_tham_thinh",
+        "unit_generic_cung_thu"
+      ],
+      "player_extra_units": [],
+      "note": "Phòng thủ biên giới trước toán thăm dò từ phương Bắc."
+    },
+    "map_a5_03": {
+      "historicity": "HU_CAU",
+      "difficulty": "easy",
+      "objective": {
+        "type": "defend_turns",
+        "params_hint": {
+          "turns": 6
+        }
+      },
+      "theme": "Hoa Lư ngày đăng quang: sân rộng, bậc đá, cờ xí",
+      "boss": null,
+      "enemy_units": [
+        "unit_generic_toan_pha_rao"
+      ],
+      "player_extra_units": [],
+      "note": "Màn nghi lễ nhẹ: giữ lễ đài vài lượt trước toán phá rối."
+    }
+  }
+}

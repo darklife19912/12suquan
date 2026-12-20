@@ -459,9 +459,12 @@ class BaseAgent:
                     cx.log("info", f"{task.id}: lần {attempt} — {sum(i['sev'] == 'Blocker' for i in issues)} Blocker, {sum(i['sev'] == 'Major' for i in issues)} Major")
                 except ModelOutputError as e:
                     self.tools.save_raw(task.id, attempt, e.raw)
-                    issues = [issue(task.id, f"Đầu ra Qwen không dùng được: {e}", "Blocker", "Sinh lại đúng định dạng")]
-                    feedback = str(e) if output is None else None
                     cx.log("warn", f"{task.id}: lần {attempt} — {e}")
+                    if output is None:   # chưa có đầu ra nào: coi là Blocker và sinh lại
+                        issues = [issue(task.id, f"Đầu ra Qwen không dùng được: {e}", "Blocker", "Sinh lại đúng định dạng")]
+                        feedback = str(e)
+                    else:                # sửa thất bại: giữ nguyên lỗi thật của đầu ra hiện có (để Gói Claude/PASS kèm cảnh báo đúng)
+                        res.note = f"Lần sửa {attempt} thất bại: {e}"
                     continue
                 if not [i for i in issues if i["sev"] in ("Blocker", "Major")]:
                     break

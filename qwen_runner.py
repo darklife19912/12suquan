@@ -62,8 +62,9 @@ DEFAULT_CONFIG = {
         }
     },
     "lore": {"regenerate": False, "chunk_chars": 6000},
-    "art": {"backend": "pillow", "portrait_size": 256, "token_size": 128},
-    "unity": {"exe": "", "build_method": "BuildScript.BuildAndroid", "timeout_sec": 3600},
+    "art": {"backend": "pillow", "portrait_size": 256, "token_size": 128, "tile_size": 64, "font_path": ""},
+    "unity": {"exe": "", "build_method": "BuildScript.BuildAndroid", "timeout_sec": 3600, "allow_partial": False, "apk_name": "DCV.apk"},
+    "qa": {"ai_history": True, "ai_schema": True, "max_ai_rounds": 2, "chunk_chars": 9000},
     "claude": {"bundle_dir": "Workspace/claude_bundles", "max_error_rows": 15, "max_excerpt_lines": 40},
     "ui": {"theme": "dark", "min_width": 1440, "min_height": 900}
 }

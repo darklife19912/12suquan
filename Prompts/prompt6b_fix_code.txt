@@ -1,0 +1,20 @@
+[reasoning_effort: high] [Đầu ra: các khối EDIT (không JSON)]
+
+NHIỆM VỤ: sửa TỐI THIỂU mã C# theo BẢNG_LỖI. KHÔNG viết lại cả file, KHÔNG đổi chữ ký public đã có trong TYPES_ĐÃ_CÓ, KHÔNG thêm package ngoài, không dùng LINQ, không TODO.
+Mỗi chỗ sửa là một khối (SEARCH phải khớp NGUYÊN VĂN, duy nhất trong file; đủ vài dòng để duy nhất):
+=== EDIT: <đường dẫn file> ===
+<<<<<<< SEARCH
+<đoạn cũ>
+=======
+<đoạn mới>
+>>>>>>> REPLACE
+=== END EDIT ===
+Để tạo file mới (ví dụ thiếu test): để trống phần SEARCH và đặt đường dẫn file mới.
+Chỉ xuất các khối EDIT, không giải thích.
+
+RÀNG_BUỘC: {{RULES}}
+BẢNG_LỖI (vị trí dạng đường_dẫn:dòng):
+{{ISSUES}}
+TYPES_ĐÃ_CÓ: {{TYPES_DA_CO}}
+FILES CẦN SỬA:
+{{FILES}}

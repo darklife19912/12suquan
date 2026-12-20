@@ -62,12 +62,22 @@
   "art": {
     "backend": "pillow",
     "portrait_size": 256,
-    "token_size": 128
+    "token_size": 128,
+    "tile_size": 64,
+    "font_path": ""
   },
   "unity": {
     "exe": "",
     "build_method": "BuildScript.BuildAndroid",
-    "timeout_sec": 3600
+    "timeout_sec": 3600,
+    "allow_partial": false,
+    "apk_name": "DCV.apk"
+  },
+  "qa": {
+    "ai_history": true,
+    "ai_schema": true,
+    "max_ai_rounds": 2,
+    "chunk_chars": 9000
   },
   "claude": {
     "bundle_dir": "Workspace/claude_bundles",

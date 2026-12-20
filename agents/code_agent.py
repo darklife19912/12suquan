@@ -155,8 +155,9 @@ class CodeAgent(BaseAgent):
     def inputs_for_hash(self, task):
         """Prompt, chữ ký phụ thuộc, mẫu dữ liệu, model, effort."""
         s = SYSTEMS[task.params["system"]]
+        stable = {k: v for k, v in self.data_samples().items() if k in ("game_config.json", "choice_registry.json", "endings.json")}   # map/chương/art thay đổi liên tục, không làm mã cũ đi
         return [self.tools.read_prompt("prompt4"), self.tools.system_prompt(), task.params["system"], self.types_so_far(s["deps"]),
-                self.data_samples(), task.effort, self.ctx.cfg["qwen"]["model"]]
+                stable, task.effort, self.ctx.cfg["qwen"]["model"]]
 
     # ------------------------------------------------------------ Sinh
     @staticmethod
@@ -273,25 +274,30 @@ class CodeAgent(BaseAgent):
                                                                         "TYPES_DA_CO": self.types_so_far(SYSTEMS[task.params["system"]]["deps"])})
         res = self.ctx.client.generate(self.tools.system_prompt(), user, effort=self.ctx.cfg["pipeline"]["effort"]["fix"], json_mode=False,
                                        cancel=self.ctx.cancel, on_token=self.ctx.on_token)
-        edits = EDIT.findall(res["text"])
+        return {"files": self.apply_edit_blocks(files, res["text"])}, res["text"], res.get("tokens", 0)
+
+    @staticmethod
+    def apply_edit_blocks(files, text):
+        """Áp các khối === EDIT === (SEARCH/REPLACE) lên bản sao của files; ném ModelOutputError nếu không áp dụng được."""
+        edits = EDIT.findall(text)
         if not edits:
-            raise ModelOutputError("Phản hồi sửa lỗi không có khối EDIT hợp lệ", res["text"])
+            raise ModelOutputError("Không có khối EDIT hợp lệ", text)
         new = dict(files)
         for path, search, rep in edits:
             path = path.strip().replace("\\", "/")
             if not search.strip():
-                if path in new: raise ModelOutputError(f"EDIT tạo file đã tồn tại: {path}", res["text"])
+                if path in new: raise ModelOutputError(f"EDIT tạo file đã tồn tại: {path}", text)
                 new[path] = rep.rstrip() + "\n"; continue
-            if path not in new: raise ModelOutputError(f"EDIT trỏ file không có: {path}", res["text"])
+            if path not in new: raise ModelOutputError(f"EDIT trỏ file không có: {path}", text)
             src, n = new[path], new[path].count(search)
             if n != 1:
                 norm = lambda t: "\n".join(x.rstrip() for x in t.split("\n"))
                 src2, s2 = norm(src), norm(search)
                 if src2.count(s2) != 1:
-                    raise ModelOutputError(f"SEARCH {'không khớp' if n == 0 else 'khớp nhiều chỗ'} trong {path}", res["text"])
+                    raise ModelOutputError(f"SEARCH {'không khớp' if n == 0 else 'khớp nhiều chỗ'} trong {path}", text)
                 new[path] = src2.replace(s2, rep.rstrip("\n"), 1); continue
             new[path] = src.replace(search, rep.rstrip("\n"), 1)
-        return {"files": new}, res["text"], res.get("tokens", 0)
+        return new
 
     def fix_from_compile(self, system, compile_issues, max_rounds=None):
         """Sửa mã đã commit theo lỗi biên dịch Unity (issue có loc 'đường_dẫn:dòng'); trả TaskResult."""

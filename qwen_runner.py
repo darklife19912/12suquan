@@ -55,6 +55,8 @@ DEFAULT_CONFIG = {
         "max_llm_parallel": 1,
         "max_cpu_parallel": 4,
         "max_retries": 3,
+        "auto_start_qwen": True,
+        "stations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
         "autosave_sec": 30,
         "effort": {
             "s1_lore": "high", "s2_narrative": "high", "s2_key_scene": "xhigh",

@@ -118,7 +118,8 @@ class PackagerAgent(BaseAgent):
 
     def inputs_for_hash(self, task):
         """Băm theo nội dung Data (đổi dữ liệu → đóng gói lại)."""
-        return [task.kind, {rel: file_hash(p) for rel, p in self.source_files().items()}, self.ctx.cfg["unity"]]
+        files = {rel: file_hash(p) for rel, p in self.source_files().items() if not (task.kind == "manifest" and rel == "chapters_manifest.json")}
+        return [task.kind, files, self.ctx.cfg["unity"]]
 
     # ------------------------------------------------------------ Nguồn dữ liệu
     def source_files(self):

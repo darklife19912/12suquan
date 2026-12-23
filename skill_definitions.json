@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0",
+  "note": "[HƯ CẤU] hiệu ứng và số liệu chưa playtest.",
+  "rules": {
+    "action": "Dùng Skill/Heal tiêu hành động của lượt như Attack; cooldown giảm 1 ở đầu phase của chủ sở hữu",
+    "res_check": "tỉ lệ thành công = kẹp(base_success + skl_người_dùng*2 - res_mục_tiêu*4, 10, 95)",
+    "heal": "HP hồi = base + res_người_dùng*res_mult, không vượt HP tối đa"
+  },
+  "skills": [
+    {
+      "id": "skill_co_lau_tap_tran",
+      "name_vi": "Cờ Lau Tập Trận",
+      "owners": [
+        "char_dinh_bo_linh"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "tile",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "radius": 0,
+      "cooldown": 6,
+      "effect": {
+        "type": "summon",
+        "unit": "unit_generic_dan_binh",
+        "count": 2,
+        "duration": 3
+      },
+      "condition": "",
+      "desc_vi": "Gọi 2 dân binh vào ô trống gần đó trong 3 lượt.",
+      "historicity": "TRUYEN_THUYET"
+    },
+    {
+      "id": "skill_uy_linh",
+      "name_vi": "Uy Linh",
+      "owners": [
+        "char_dinh_bo_linh"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "ally_area",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 2,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "aura",
+        "stat": "hit",
+        "add": 10
+      },
+      "condition": "",
+      "desc_vi": "Quân ta trong 2 ô được +10 chính xác.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_tran_phap_vung",
+      "name_vi": "Trận Pháp Vững",
+      "owners": [
+        "char_nguyen_bac"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "self",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 0,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "on_defend",
+        "stat": "def",
+        "add": 3
+      },
+      "condition": "không di chuyển lượt này và có đồng đội kề bên",
+      "desc_vi": "+3 phòng thủ khi giữ trận.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_xung_tran",
+      "name_vi": "Xung Trận",
+      "owners": [
+        "char_dinh_dien"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "enemy",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "radius": 0,
+      "cooldown": 3,
+      "effect": {
+        "type": "damage",
+        "mult": 1.3,
+        "bonus_move": 2
+      },
+      "condition": "",
+      "desc_vi": "Lao thêm 2 ô rồi đánh mạnh.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_mieu_toan",
+      "name_vi": "Miếu Toán",
+      "owners": [
+        "char_le_hoan"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "enemy",
+      "range": {
+        "min": 1,
+        "max": 4
+      },
+      "radius": 0,
+      "cooldown": 4,
+      "effect": {
+        "type": "debuff",
+        "stat": "spd",
+        "pct": -0.25,
+        "duration": 2,
+        "base_success": 60,
+        "res_check": true
+      },
+      "condition": "",
+      "desc_vi": "Đoán thế địch, giảm tốc độ mục tiêu.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_ky_xung",
+      "name_vi": "Kỵ Xung",
+      "owners": [
+        "char_dinh_lien"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "self",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 0,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "on_attack",
+        "stat": "damage",
+        "pct": 0.2
+      },
+      "condition": "đã di chuyển ≥ 3 ô trước khi đánh",
+      "desc_vi": "+20% sát thương khi xung phong.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_thuy_chien",
+      "name_vi": "Thủy Chiến",
+      "owners": [
+        "char_tran_lam"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "self",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 0,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "terrain",
+        "stat": "atk_def",
+        "pct": 0.2,
+        "tiles": [
+          "W",
+          "B"
+        ]
+      },
+      "condition": "",
+      "desc_vi": "+20% công, thủ trên sông và cầu.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_tran_giu",
+      "name_vi": "Trấn Giữ",
+      "owners": [
+        "char_tran_lam"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "self",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 0,
+      "cooldown": 4,
+      "effect": {
+        "type": "buff",
+        "stat": "def",
+        "pct": 0.3,
+        "duration": 2
+      },
+      "condition": "",
+      "desc_vi": "Tăng phòng thủ 2 lượt.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_ho_vay",
+      "name_vi": "Hổ Vây",
+      "owners": [
+        "char_pham_bach_ho"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "enemy",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "radius": 0,
+      "cooldown": 4,
+      "effect": {
+        "type": "debuff",
+        "stat": "mov",
+        "add": -2,
+        "duration": 2,
+        "base_success": 65,
+        "res_check": true
+      },
+      "condition": "",
+      "desc_vi": "Vây ép, giảm 2 bước đi.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_thanh_luy",
+      "name_vi": "Thành Lũy",
+      "owners": [
+        "char_do_canh_thac"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "self",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 0,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "terrain",
+        "stat": "damage_taken",
+        "pct": -0.3,
+        "tiles": [
+          "K"
+        ]
+      },
+      "condition": "",
+      "desc_vi": "Trong thành nhận ít hơn 30% sát thương.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_ly_gian",
+      "name_vi": "Ly Gián",
+      "owners": [
+        "char_do_canh_thac"
+      ],
+      "kind": "active",
+      "action": "Skill",
+      "target": "enemy",
+      "range": {
+        "min": 1,
+        "max": 4
+      },
+      "radius": 0,
+      "cooldown": 5,
+      "effect": {
+        "type": "debuff",
+        "stat": "atk",
+        "pct": -0.25,
+        "duration": 2,
+        "base_success": 55,
+        "res_check": true
+      },
+      "condition": "",
+      "desc_vi": "Gieo nghi ngờ, giảm sức công.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_dong_ngo",
+      "name_vi": "Dòng Dõi Họ Ngô",
+      "owners": [
+        "char_ngo_xuong_xi",
+        "char_ngo_nhat_khanh"
+      ],
+      "kind": "passive",
+      "action": null,
+      "target": "ally_area",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "radius": 2,
+      "cooldown": 0,
+      "effect": {
+        "type": "passive",
+        "trigger": "aura",
+        "stat": "hit",
+        "add": 5
+      },
+      "condition": "",
+      "desc_vi": "Khích lệ quân theo dòng Ngô.",
+      "historicity": "HU_CAU"
+    },
+    {
+      "id": "skill_chua_thuong",
+      "name_vi": "Chữa Thương",
+      "owners": [
+        "char_duong_van_nga"
+      ],
+      "kind": "active",
+      "action": "Heal",
+      "target": "ally",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "radius": 0,
+      "cooldown": 0,
+      "effect": {
+        "type": "heal",
+        "base": 8,
+        "res_mult": 1.0
+      },
+      "condition": "",
+      "desc_vi": "Hồi máu cho đồng đội.",
+      "historicity": "HU_CAU",
+      "uses_per_battle": 5
+    }
+  ]
+}

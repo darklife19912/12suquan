@@ -178,7 +178,7 @@ class MapAgent(BaseAgent):
             x, y = s.get("x", -1), s.get("y", -1)
             if not (isinstance(x, int) and isinstance(y, int) and 0 <= x < W and 0 <= y < H):
                 out.append(issue(mid, f"{kind}[{i}] ngoài lưới ({x},{y})", "Blocker", "Dời vào trong lưới", f"/{kind}/{i}")); ok_pts = False; return
-            if rows[y][x] in BLOCK:
+            if rows[y][x] in BLOCK and not (rows[y][x] == "W" and s.get("class") == "Thủy binh"):
                 out.append(issue(mid, f"{kind}[{i}] đứng trên ô không đi được '{rows[y][x]}' ({x},{y})", "Blocker", "Dời sang ô kề đi được", f"/{kind}/{i}")); ok_pts = False
             if (x, y) in used:
                 out.append(issue(mid, f"{kind}[{i}] trùng ô ({x},{y})", "Blocker", "Dời sang ô khác", f"/{kind}/{i}")); ok_pts = False
@@ -220,14 +220,14 @@ class MapAgent(BaseAgent):
         reach = bfs(rows, start)
         for kind, lst in (("player_spawns", ps), ("enemy_spawns", es)):
             for i, s in enumerate(lst):
-                if (s["x"], s["y"]) not in reach:
+                if (s["x"], s["y"]) not in reach and s.get("class") != "Thủy binh":
                     out.append(issue(mid, f"{kind}[{i}] ({s['x']},{s['y']}) không liên thông với quân ta", "Blocker", "Mở đường (B/R/P) hoặc dời spawn", f"/{kind}/{i}"))
         if out and any(i["sev"] == "Blocker" and "liên thông" in i["err"] for i in out):
             return out
         choke_tiles = set()
         for t in sorted(reach - used):
             r2 = bfs(rows, start, blocked=t)
-            if any((e["x"], e["y"]) not in r2 for e in es):
+            if any((e["x"], e["y"]) not in r2 for e in es if e.get("class") != "Thủy binh"):
                 choke_tiles.add(t)
         chokes, seen_c = 0, set()   # gom các ô nghẽn kề nhau thành một điểm nghẽn (cầu dài 2 ô vẫn là 1 điểm)
         for t in choke_tiles:

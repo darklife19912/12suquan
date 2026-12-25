@@ -1,0 +1,1 @@
+{ "name": "DCV.Game", "references": ["DCV.Core"], "autoReferenced": true }

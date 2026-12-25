@@ -16,7 +16,7 @@ import qwen_runner as qr
 import qwen_client as qc
 from agents.base_agent import BaseAgent, MissingInputError, Task, issue
 
-SYNC_DIRS = ("acts", "characters", "chapters", "maps", "choices", "endings", "meta", "art")
+SYNC_DIRS = ("acts", "skills", "characters", "chapters", "maps", "choices", "endings", "meta", "art")
 EXCLUDE = {"meta/map_plan.json", "meta/chapter_plan.json"}     # dữ liệu soạn thảo, không cần trong game
 COMPILE_ERR = re.compile(r"^(Assets[^\s(]*)\((\d+),(\d+)\):\s*error\s+(CS\d+):\s*(.+)$", re.M)
 

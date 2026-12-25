@@ -1,0 +1,2 @@
+{ "name": "DCV.Tests", "references": ["DCV.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"], "includePlatforms": ["Editor"],
+  "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "defineConstraints": ["UNITY_INCLUDE_TESTS"], "autoReferenced": false }

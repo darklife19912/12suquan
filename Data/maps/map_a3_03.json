@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a3_03",
+  "name_vi": "Quyết Chiến Đỗ Động Giang",
+  "theme_vi": "Thành Đỗ Động Giang: tường thành, cổng, tháp canh, ruộng nước bao quanh",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPPPPPPRPPP",
+    "PPFPPPPPRPPP",
+    "PPSFFPPKKKSP",
+    "SPPPPFPPRPFP",
+    "SPPPPHPHRPPP",
+    "FPFPSPPPRPPP",
+    "PSPPPPPPRPPP",
+    "PSPPHPPPRPPF",
+    "PPPPPPPPRPPP",
+    "PPPPPPPPRPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 7,
+      "x": 3,
+      "y": 9
+    },
+    {
+      "slot": 8,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_dinh_lien",
+    "char_le_hoan",
+    "char_tran_lam",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "char_do_canh_thac",
+      "class": "Chỉ huy",
+      "level": 1,
+      "x": 3,
+      "y": 0,
+      "ai": "guard"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 8,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 10,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 2,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 1,
+      "x": 2,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 4,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 2,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 0,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 1,
+      "x": 7,
+      "y": 2,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "kill_boss",
+    "params": {
+      "boss_id": "char_do_canh_thac"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

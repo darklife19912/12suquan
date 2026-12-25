@@ -8,6 +8,7 @@ RÀNG BUỘC:
 - Có ≥ 2 điểm nghẽn (chokepoint) và ≥ 1 địa hình phòng thủ (H/K/F) gần vùng địch.
 - player_spawns: 6–8 ô, tập trung 3 cột/hàng sát một mép; mọi spawn trên ô đi được, không trùng nhau.
 - enemy_spawns: số lượng theo DIFFICULTY (easy 6–8, normal 9–12, hard 12–14); mỗi cái có unit_ref (char_id hoặc unit_generic_*), class, level, ai (aggressive|guard|hold_until_turn|patrol).
+- Lớp 'Thủy binh' (và chỉ lớp này) được đặt trên ô W; không xét liên thông bộ cho lớp này.
 - Mọi spawn có đường đi tới ít nhất một ô của đối phương (liên thông).
 - Không đối xứng gương. Địa hình phản ánh THEME.
 - objective.type ∈ rout|seize|defend_turns|escort|kill_boss, có params; có lose_conditions.

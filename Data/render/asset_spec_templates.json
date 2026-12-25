@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "note": "Mẫu Yêu cầu ảnh mẫu (Asset Spec Request) → QuestionTicket category=missing_data/visual_ref, severity=blocker. Placeholder {…} do Agent điền.",
+  "ticket_defaults": {
+    "category": "missing_data",
+    "severity": "blocker",
+    "status": "OPEN",
+    "timeout_sec": 1800
+  },
+  "common_requirements": [
+    "Định dạng PNG (ưu tiên RGBA), không nén quá mức, không filter, không sharpen quá mức",
+    "Không watermark, không chữ",
+    "Ghi nguồn và giấy phép vào metadata.json cùng thư mục (source_license)",
+    "Ảnh không thuộc quyền của bạn chỉ dùng reference_only (chỉ trích palette, không đưa vào train)"
+  ],
+  "kinds": {
+    "commander": {
+      "title": "Cần ảnh mẫu cho Chỉ huy {name} ({id})",
+      "question": "Để sinh chân dung đúng mặt và nhất quán cho {name}, vui lòng cung cấp tối thiểu 4 ảnh theo danh sách dưới.",
+      "ref_dir": "Data/art_refs/commanders/{id}/",
+      "required_files": [
+        {
+          "slot": "front",
+          "filename": "{id}_front.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "chính diện, nhìn thẳng, nhân vật chiếm 70–80% khung",
+          "background": "trắng hoặc trong suốt",
+          "light": "đều"
+        },
+        {
+          "slot": "three_quarter",
+          "filename": "{id}_45deg.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "nghiêng 45°",
+          "background": "trắng hoặc trong suốt",
+          "light": "đều"
+        },
+        {
+          "slot": "fullbody",
+          "filename": "{id}_fullbody.png",
+          "min_px": 768,
+          "recommended_px": 1536,
+          "framing": "toàn thân, thấy rõ trang phục và vũ khí",
+          "background": "trắng hoặc trong suốt",
+          "light": "đều"
+        },
+        {
+          "slot": "expression_closeup",
+          "filename": "{id}_face.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "cận khuôn mặt, biểu cảm rõ",
+          "background": "trắng hoặc trong suốt",
+          "light": "đều"
+        }
+      ],
+      "accept_criteria": [
+        "Đủ 4 tệp đúng tên",
+        "Mỗi cạnh ≥ min_px",
+        "Khuôn mặt cùng một nhân vật trong cả 4 ảnh",
+        "Có metadata.json với source_license"
+      ],
+      "estimated_minutes": 20
+    },
+    "unit": {
+      "title": "Cần ảnh mẫu cho binh chủng {troop_type}",
+      "question": "Cung cấp 2–3 ảnh mẫu chung cho cả binh chủng {troop_type} (không cần mặt cụ thể).",
+      "ref_dir": "Data/art_refs/units/{troop_slug}/",
+      "required_files": [
+        {
+          "slot": "front",
+          "filename": "{troop_slug}_front.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "toàn thân chibi, chính diện",
+          "background": "trắng",
+          "light": "đều"
+        },
+        {
+          "slot": "three_quarter",
+          "filename": "{troop_slug}_45deg.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "toàn thân chibi, nghiêng 45°",
+          "background": "trắng",
+          "light": "đều"
+        }
+      ],
+      "accept_criteria": [
+        "Trang phục thể hiện rõ binh chủng",
+        "Màu phe tách lớp được (xanh/đỏ)",
+        "Silhouette đọc được khi thu nhỏ"
+      ],
+      "estimated_minutes": 10
+    },
+    "militia": {
+      "title": "Cần ảnh mẫu cho Dân quân ({troop_type})",
+      "question": "Cung cấp 2 ảnh mẫu Dân quân thuộc binh chủng {troop_type}: trang phục dân thường, vũ khí thô sơ.",
+      "ref_dir": "Data/art_refs/militia/{troop_slug}/",
+      "required_files": [
+        {
+          "slot": "front",
+          "filename": "{troop_slug}_militia_front.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "toàn thân chibi",
+          "background": "trắng",
+          "light": "đều"
+        },
+        {
+          "slot": "three_quarter",
+          "filename": "{troop_slug}_militia_45deg.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "toàn thân chibi nghiêng 45°",
+          "background": "trắng",
+          "light": "đều"
+        }
+      ],
+      "accept_criteria": [
+        "Đơn giản hơn Quân"
+      ],
+      "estimated_minutes": 8
+    },
+    "map_env": {
+      "title": "Cần ảnh mẫu môi trường bản đồ",
+      "question": "Cung cấp 2–3 ảnh mẫu style môi trường (đá vôi, ruộng, sông…).",
+      "ref_dir": "Data/art_refs/environment/",
+      "required_files": [
+        {
+          "slot": "terrain_a",
+          "filename": "env_limestone.png",
+          "min_px": 768,
+          "recommended_px": 1024,
+          "framing": "cảnh/chất liệu đại diện",
+          "background": "không áp dụng",
+          "light": "tự nhiên"
+        },
+        {
+          "slot": "terrain_b",
+          "filename": "env_ricefield.png",
+          "min_px": 768,
+          "recommended_px": 1024,
+          "framing": "cảnh/chất liệu đại diện",
+          "background": "không áp dụng",
+          "light": "tự nhiên"
+        }
+      ],
+      "accept_criteria": [
+        "Palette khớp style_bible.terrain_palette (đá vôi xám xanh, ruộng vàng nâu, sông xanh thẫm)"
+      ],
+      "estimated_minutes": 10
+    },
+    "ui_icon": {
+      "title": "Cần ảnh mẫu style icon/nút",
+      "question": "Cung cấp 1 ảnh mẫu style icon hoặc nút (phẳng, có viền rõ).",
+      "ref_dir": "Data/art_refs/ui/",
+      "required_files": [
+        {
+          "slot": "icon_style",
+          "filename": "ui_style.png",
+          "min_px": 512,
+          "recommended_px": 1024,
+          "framing": "một icon/nút",
+          "background": "phẳng",
+          "light": "phẳng"
+        }
+      ],
+      "accept_criteria": [
+        "Đọc được ở 48×48 px"
+      ],
+      "estimated_minutes": 5
+    },
+    "tpose_3d": {
+      "title": "Cần concept T-pose 4 góc cho {name} (3D, tuỳ chọn)",
+      "question": "Nếu muốn làm 3D, cung cấp 1 ảnh concept T-pose 4 góc nhìn của {name}.",
+      "ref_dir": "Data/art_refs/3d/{id}/",
+      "required_files": [
+        {
+          "slot": "tpose",
+          "filename": "{id}_tpose4.png",
+          "min_px": 1024,
+          "recommended_px": 2048,
+          "framing": "T-pose: trước, 3/4, bên, sau",
+          "background": "trắng",
+          "light": "đều"
+        }
+      ],
+      "accept_criteria": [
+        "Tay duỗi ngang",
+        "4 góc cùng tỉ lệ"
+      ],
+      "estimated_minutes": 30
+    }
+  },
+  "aggregate": {
+    "title": "Danh sách ảnh mẫu còn thiếu (Hồi {act})",
+    "body_header": "Để dựng nghệ thuật cho Hồi {act}, còn thiếu {n_files} tệp ảnh mẫu thuộc {n_items} mục. Làm theo thứ tự ưu tiên; có thể gửi từng nhóm.",
+    "answer_schema": {
+      "type": "files_provided",
+      "fields": [
+        "ticket_id",
+        "files[]",
+        "metadata_path",
+        "accept_placeholder(bool)"
+      ]
+    },
+    "placeholder_clause": "Nếu muốn tạm dùng ảnh giữ chỗ (Pillow) cho mục nào đó, hãy tích 'Chấp nhận placeholder' cho đúng mục đó; hệ thống sẽ không tự dùng."
+  }
+}

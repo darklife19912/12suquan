@@ -1,0 +1,1573 @@
+{
+  "schema_version": "1.0",
+  "note": "[HƯ CẤU] 16 render_type. Kích thước sinh (gen_size) khác kích thước giao (deliver) vì SDXL có các khung gốc riêng.",
+  "global_laws": [
+    "Không chữ/logo/watermark trong ảnh",
+    "Tay 5 ngón, mắt cân đối, không dính chi tiết lạ",
+    "Palette 'signature' khớp style_bible (ΔE ≤ 10); phần còn lại ΔE ≤ 18 trên ≥ 60% điểm ảnh",
+    "Không dùng prompt chứa từ trong style_bible.forbidden",
+    "Ảnh đạt chuẩn phải qua QA tự động VÀ được người duyệt (cổng duyệt) trước khi vào Data/art",
+    "Mọi ảnh ghi seed, workflow, ảnh tham chiếu và điểm QA vào render_meta"
+  ],
+  "workflows": {
+    "portrait_head": "portrait_head_api.json",
+    "portrait_fullbody": "portrait_fullbody_api.json",
+    "unit_sprite": "unit_sprite_api.json",
+    "map_tile": "map_tile_api.json",
+    "ui_icon": "ui_icon_api.json"
+  },
+  "sdxl_native_sizes": [
+    [
+      1024,
+      1024
+    ],
+    [
+      896,
+      1152
+    ],
+    [
+      832,
+      1216
+    ],
+    [
+      768,
+      1344
+    ],
+    [
+      1152,
+      896
+    ],
+    [
+      1216,
+      832
+    ],
+    [
+      1344,
+      768
+    ]
+  ],
+  "types": [
+    {
+      "id": "commander_portrait_head",
+      "display_vi": "Chân dung Chỉ huy (bán thân)",
+      "category": "portrait",
+      "kind": "2d",
+      "workflow": "portrait_head",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        1024,
+        1024
+      ],
+      "deliver": {
+        "@3x": [
+          1024,
+          1024
+        ],
+        "@2x": [
+          512,
+          512
+        ],
+        "@1x": [
+          256,
+          256
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 4,
+        "recommended": 6,
+        "slots": [
+          "front",
+          "three_quarter",
+          "fullbody",
+          "expression_closeup"
+        ],
+        "face_id": true,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "nhân vật chiếm 70–80% khung",
+        "format": "PNG RGBA",
+        "background": "trắng hoặc trong suốt",
+        "light": "ánh sáng đều, không filter, không sharpen quá mức"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "bust_front",
+          "bust_3q"
+        ],
+        "strength": [
+          0.6,
+          0.8
+        ]
+      },
+      "ipadapter": {
+        "mode": "plus_face",
+        "weight": [
+          0.7,
+          0.8
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "facedetailer_denoise": 0.35
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "face_identity",
+          "anatomy"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 1024,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "seed cố định theo nhân vật",
+        "IP-Adapter bám mặt weight 0.7–0.8",
+        "hậu kỳ FaceDetailer denoise 0.35 nếu có"
+      ],
+      "skills": [
+        "generate_portrait_head"
+      ],
+      "priority": 1,
+      "approval": "required"
+    },
+    {
+      "id": "commander_portrait_fullbody",
+      "display_vi": "Chân dung Chỉ huy (toàn thân)",
+      "category": "portrait",
+      "kind": "2d",
+      "workflow": "portrait_fullbody",
+      "gen_size": [
+        832,
+        1216
+      ],
+      "master_size": [
+        1024,
+        1536
+      ],
+      "deliver": {
+        "@3x": [
+          1024,
+          1536
+        ],
+        "@2x": [
+          512,
+          768
+        ],
+        "@1x": [
+          256,
+          384
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 4,
+        "recommended": 6,
+        "slots": [
+          "front",
+          "three_quarter",
+          "fullbody",
+          "expression_closeup"
+        ],
+        "face_id": true,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "nhân vật chiếm 70–80% khung",
+        "format": "PNG RGBA",
+        "background": "trắng hoặc trong suốt",
+        "light": "ánh sáng đều, không filter, không sharpen quá mức"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "full_front",
+          "full_3q"
+        ],
+        "strength": [
+          0.7,
+          0.9
+        ]
+      },
+      "ipadapter": {
+        "mode": "plus_face",
+        "weight": [
+          0.7,
+          0.8
+        ]
+      },
+      "sampler": {
+        "steps": 32,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "facedetailer_denoise": 0.35
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "face_identity",
+          "anatomy"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_6x6",
+        "max_texture": 2048,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "SDXL không có khung 1024×1536 → sinh 832×1216 rồi phóng bằng model + Lanczos"
+      ],
+      "skills": [
+        "generate_portrait_fullbody"
+      ],
+      "priority": 1,
+      "approval": "required",
+      "upscale": true
+    },
+    {
+      "id": "commander_expression_sheet",
+      "display_vi": "Bộ biểu cảm Chỉ huy (7 cảm xúc)",
+      "category": "portrait",
+      "kind": "2d",
+      "workflow": "portrait_head",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        1024,
+        1024
+      ],
+      "deliver": {
+        "@2x": [
+          512,
+          512
+        ],
+        "@1x": [
+          256,
+          256
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 4,
+        "recommended": 6,
+        "slots": [
+          "front",
+          "three_quarter",
+          "fullbody",
+          "expression_closeup"
+        ],
+        "face_id": true,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "nhân vật chiếm 70–80% khung",
+        "format": "PNG RGBA",
+        "background": "trắng hoặc trong suốt",
+        "light": "ánh sáng đều, không filter, không sharpen quá mức"
+      },
+      "controlnet": null,
+      "ipadapter": {
+        "mode": "plus_face",
+        "weight": [
+          0.8,
+          0.85
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "face_identity",
+          "anatomy"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 1024,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Khớp enum emotion của thoại: neutral, angry, sad, resolute, smile, worried, proud",
+        "Cùng seed gốc và ảnh tham chiếu với chân dung chính"
+      ],
+      "skills": [
+        "generate_expression_sheet"
+      ],
+      "priority": 3,
+      "approval": "sample",
+      "emotions": [
+        "neutral",
+        "angry",
+        "sad",
+        "resolute",
+        "smile",
+        "worried",
+        "proud"
+      ]
+    },
+    {
+      "id": "children_portrait",
+      "display_vi": "Chân dung Hậu duệ",
+      "category": "portrait",
+      "kind": "2d",
+      "workflow": "portrait_head",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        1024,
+        1024
+      ],
+      "deliver": {
+        "@3x": [
+          1024,
+          1024
+        ],
+        "@2x": [
+          512,
+          512
+        ],
+        "@1x": [
+          256,
+          256
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "parent_ref",
+          "front"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "nhân vật chiếm 70–80% khung",
+        "format": "PNG RGBA",
+        "background": "trắng hoặc trong suốt",
+        "light": "ánh sáng đều, không filter, không sharpen quá mức"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "bust_front"
+        ],
+        "strength": [
+          0.5,
+          0.7
+        ]
+      },
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.5,
+          0.6
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "anatomy"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 1024,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Tên kỹ thuật 'children'; giao diện hiển thị 'Hậu duệ'"
+      ],
+      "skills": [
+        "generate_portrait_head"
+      ],
+      "priority": 4,
+      "approval": "sample"
+    },
+    {
+      "id": "unit_sprite",
+      "display_vi": "Sprite Quân (chibi 2–3 đầu)",
+      "category": "sprite",
+      "kind": "2d",
+      "workflow": "unit_sprite",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@3x": [
+          512,
+          512
+        ],
+        "@2x": [
+          256,
+          256
+        ],
+        "@1x": [
+          128,
+          128
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "front",
+          "three_quarter",
+          "troop_detail"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "toàn thân chibi, rõ binh chủng",
+        "format": "PNG",
+        "background": "trắng",
+        "light": "đều"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "chibi_idle"
+        ],
+        "strength": [
+          0.6,
+          0.8
+        ]
+      },
+      "ipadapter": null,
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "anatomy",
+          "faction_hue",
+          "silhouette"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 1024,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Binh chủng đọc được từ silhouette",
+        "Màu phe tách lớp: xanh (ta) / đỏ (địch)"
+      ],
+      "skills": [
+        "generate_unit_sprite"
+      ],
+      "priority": 2,
+      "approval": "sample",
+      "variants": [
+        "player",
+        "enemy"
+      ],
+      "troop_types": [
+        "Bộ",
+        "Thương",
+        "Kỵ",
+        "Cung",
+        "Bay",
+        "Thánh",
+        "Ma",
+        "Thủy quân"
+      ]
+    },
+    {
+      "id": "militia_sprite",
+      "display_vi": "Sprite Dân quân",
+      "category": "sprite",
+      "kind": "2d",
+      "workflow": "unit_sprite",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@3x": [
+          512,
+          512
+        ],
+        "@2x": [
+          256,
+          256
+        ],
+        "@1x": [
+          128,
+          128
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "front",
+          "three_quarter",
+          "troop_detail"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "toàn thân chibi, rõ binh chủng",
+        "format": "PNG",
+        "background": "trắng",
+        "light": "đều"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "chibi_idle"
+        ],
+        "strength": [
+          0.6,
+          0.8
+        ]
+      },
+      "ipadapter": null,
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "anatomy",
+          "faction_hue",
+          "silhouette"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 1024,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Trang phục đơn giản hơn Quân, không giáp nặng"
+      ],
+      "skills": [
+        "generate_militia_sprite"
+      ],
+      "priority": 3,
+      "approval": "sample",
+      "variants": [
+        "player",
+        "enemy"
+      ]
+    },
+    {
+      "id": "equipment_icon",
+      "display_vi": "Icon trang bị",
+      "category": "icon",
+      "kind": "2d",
+      "workflow": "ui_icon",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@3x": [
+          192,
+          192
+        ],
+        "@2x": [
+          128,
+          128
+        ],
+        "@1x": [
+          64,
+          64
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 1,
+        "recommended": 2,
+        "slots": [
+          "icon_style"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "một icon/nút mẫu",
+        "format": "PNG",
+        "background": "phẳng",
+        "light": "phẳng, có viền"
+      },
+      "controlnet": {
+        "type": "lineart",
+        "strength": [
+          0.5,
+          0.7
+        ]
+      },
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "legibility_48"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 256,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Đọc được ở 48×48 px"
+      ],
+      "skills": [
+        "generate_equipment_icon"
+      ],
+      "priority": 3,
+      "approval": "sample"
+    },
+    {
+      "id": "skill_icon",
+      "display_vi": "Icon kỹ năng",
+      "category": "icon",
+      "kind": "2d",
+      "workflow": "ui_icon",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@3x": [
+          192,
+          192
+        ],
+        "@2x": [
+          128,
+          128
+        ],
+        "@1x": [
+          64,
+          64
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 1,
+        "recommended": 2,
+        "slots": [
+          "icon_style"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "một icon/nút mẫu",
+        "format": "PNG",
+        "background": "phẳng",
+        "light": "phẳng, có viền"
+      },
+      "controlnet": {
+        "type": "lineart",
+        "strength": [
+          0.5,
+          0.7
+        ]
+      },
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "legibility_48"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 256,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Đọc được ở 48×48 px"
+      ],
+      "skills": [
+        "generate_skill_icon"
+      ],
+      "priority": 3,
+      "approval": "sample"
+    },
+    {
+      "id": "ui_icon",
+      "display_vi": "Icon giao diện",
+      "category": "icon",
+      "kind": "2d",
+      "workflow": "ui_icon",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@3x": [
+          192,
+          192
+        ],
+        "@2x": [
+          128,
+          128
+        ],
+        "@1x": [
+          64,
+          64
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 1,
+        "recommended": 2,
+        "slots": [
+          "icon_style"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "một icon/nút mẫu",
+        "format": "PNG",
+        "background": "phẳng",
+        "light": "phẳng, có viền"
+      },
+      "controlnet": {
+        "type": "lineart",
+        "strength": [
+          0.5,
+          0.7
+        ]
+      },
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "legibility_48"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 256,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [],
+      "skills": [
+        "generate_ui_icon"
+      ],
+      "priority": 3,
+      "approval": "sample"
+    },
+    {
+      "id": "ui_frame",
+      "display_vi": "Khung/nút giao diện (9-slice)",
+      "category": "ui",
+      "kind": "2d",
+      "workflow": "ui_icon",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@2x": [
+          256,
+          256
+        ],
+        "@1x": [
+          128,
+          128
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 1,
+        "recommended": 2,
+        "slots": [
+          "icon_style"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "một icon/nút mẫu",
+        "format": "PNG",
+        "background": "phẳng",
+        "light": "phẳng, có viền"
+      },
+      "controlnet": {
+        "type": "lineart",
+        "strength": [
+          0.6,
+          0.8
+        ]
+      },
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 512,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Viền đều 4 phía để cắt 9-slice"
+      ],
+      "skills": [
+        "generate_ui_frame"
+      ],
+      "priority": 4,
+      "approval": "sample",
+      "nine_slice": true
+    },
+    {
+      "id": "map_tile",
+      "display_vi": "Ô địa hình (tile)",
+      "category": "map",
+      "kind": "2d",
+      "workflow": "map_tile",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@2x": [
+          512,
+          512
+        ],
+        "@1x": [
+          256,
+          256
+        ]
+      },
+      "background": "scene",
+      "alpha": false,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "terrain_a",
+          "terrain_b",
+          "terrain_c"
+        ],
+        "face_id": false,
+        "min_px": 768,
+        "recommended_px": 1024,
+        "framing": "cảnh/chất liệu đại diện",
+        "format": "PNG hoặc JPG",
+        "background": "không áp dụng",
+        "light": "ánh sáng tự nhiên"
+      },
+      "controlnet": null,
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 28,
+        "cfg": 6.5,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "seamless",
+          "palette_terrain"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_6x6",
+        "max_texture": 512,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": false
+      },
+      "laws": [
+        "Top-down oblique, hand-painted, ánh sáng bake",
+        "Ghép lát phải liền mạch (seamless)",
+        "Gom thành atlas ≤ 2048×2048"
+      ],
+      "skills": [
+        "generate_map_tile"
+      ],
+      "priority": 2,
+      "approval": "sample",
+      "seamless": true,
+      "terrains": [
+        "limestone",
+        "rice_field",
+        "river",
+        "forest",
+        "earth_road",
+        "village",
+        "fort",
+        "swamp",
+        "hill",
+        "bridge"
+      ]
+    },
+    {
+      "id": "map_prop",
+      "display_vi": "Vật thể trên bản đồ",
+      "category": "map",
+      "kind": "2d",
+      "workflow": "map_tile",
+      "gen_size": [
+        1024,
+        1024
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@2x": [
+          256,
+          256
+        ],
+        "@1x": [
+          128,
+          128
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "terrain_a",
+          "terrain_b",
+          "terrain_c"
+        ],
+        "face_id": false,
+        "min_px": 768,
+        "recommended_px": 1024,
+        "framing": "cảnh/chất liệu đại diện",
+        "format": "PNG hoặc JPG",
+        "background": "không áp dụng",
+        "light": "ánh sáng tự nhiên"
+      },
+      "controlnet": null,
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "silhouette"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_6x6",
+        "max_texture": 512,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [],
+      "skills": [
+        "generate_map_prop"
+      ],
+      "priority": 4,
+      "approval": "sample"
+    },
+    {
+      "id": "map_background",
+      "display_vi": "Phông nền cảnh hội thoại",
+      "category": "map",
+      "kind": "2d",
+      "workflow": "map_tile",
+      "gen_size": [
+        1344,
+        768
+      ],
+      "master_size": [
+        1344,
+        768
+      ],
+      "deliver": {
+        "@2x": [
+          1344,
+          768
+        ],
+        "@1x": [
+          672,
+          384
+        ]
+      },
+      "background": "scene",
+      "alpha": false,
+      "refs": {
+        "min": 2,
+        "recommended": 3,
+        "slots": [
+          "terrain_a",
+          "terrain_b",
+          "terrain_c"
+        ],
+        "face_id": false,
+        "min_px": 768,
+        "recommended_px": 1024,
+        "framing": "cảnh/chất liệu đại diện",
+        "format": "PNG hoặc JPG",
+        "background": "không áp dụng",
+        "light": "ánh sáng tự nhiên"
+      },
+      "controlnet": null,
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "palette_terrain"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_6x6",
+        "max_texture": 2048,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": false
+      },
+      "laws": [],
+      "skills": [
+        "generate_map_background"
+      ],
+      "priority": 3,
+      "approval": "sample"
+    },
+    {
+      "id": "vfx_aura",
+      "display_vi": "Hiệu ứng aura/khắc chế",
+      "category": "vfx",
+      "kind": "2d",
+      "workflow": "",
+      "gen_size": [
+        512,
+        512
+      ],
+      "master_size": [
+        512,
+        512
+      ],
+      "deliver": {
+        "@2x": [
+          256,
+          256
+        ],
+        "@1x": [
+          128,
+          128
+        ]
+      },
+      "background": "none",
+      "alpha": true,
+      "refs": {
+        "min": 0,
+        "recommended": 0,
+        "slots": [],
+        "face_id": false,
+        "min_px": 0,
+        "recommended_px": 0,
+        "framing": "",
+        "format": "",
+        "background": "",
+        "light": ""
+      },
+      "controlnet": null,
+      "ipadapter": null,
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 256,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Sinh bằng thủ tục (Pillow/Unity particle), không dùng khuếch tán"
+      ],
+      "skills": [
+        "generate_vfx_aura"
+      ],
+      "priority": 5,
+      "approval": "none",
+      "generator": "procedural"
+    },
+    {
+      "id": "faction_banner",
+      "display_vi": "Cờ/biểu ngữ phe",
+      "category": "ui",
+      "kind": "2d",
+      "workflow": "ui_icon",
+      "gen_size": [
+        832,
+        1216
+      ],
+      "master_size": [
+        512,
+        768
+      ],
+      "deliver": {
+        "@2x": [
+          256,
+          384
+        ],
+        "@1x": [
+          128,
+          192
+        ]
+      },
+      "background": "flat_white",
+      "alpha": true,
+      "refs": {
+        "min": 1,
+        "recommended": 2,
+        "slots": [
+          "icon_style"
+        ],
+        "face_id": false,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "một icon/nút mẫu",
+        "format": "PNG",
+        "background": "phẳng",
+        "light": "phẳng, có viền"
+      },
+      "controlnet": null,
+      "ipadapter": {
+        "mode": "style",
+        "weight": [
+          0.4,
+          0.5
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_4x4",
+        "max_texture": 512,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": true
+      },
+      "laws": [
+        "Cờ lau là truyền thuyết: gắn nhãn TRUYEN_THUYET trong metadata"
+      ],
+      "skills": [
+        "generate_faction_banner"
+      ],
+      "priority": 4,
+      "approval": "sample"
+    },
+    {
+      "id": "concept_3d_tpose",
+      "display_vi": "Concept T-pose 4 góc (đầu vào 3D)",
+      "category": "3d",
+      "kind": "3d",
+      "workflow": "portrait_fullbody",
+      "gen_size": [
+        1344,
+        768
+      ],
+      "master_size": [
+        1344,
+        768
+      ],
+      "deliver": {
+        "@1x": [
+          1344,
+          768
+        ]
+      },
+      "background": "flat_white",
+      "alpha": false,
+      "refs": {
+        "min": 4,
+        "recommended": 6,
+        "slots": [
+          "front",
+          "three_quarter",
+          "fullbody",
+          "expression_closeup"
+        ],
+        "face_id": true,
+        "min_px": 512,
+        "recommended_px": 1024,
+        "framing": "nhân vật chiếm 70–80% khung",
+        "format": "PNG RGBA",
+        "background": "trắng hoặc trong suốt",
+        "light": "ánh sáng đều, không filter, không sharpen quá mức"
+      },
+      "controlnet": {
+        "type": "openpose",
+        "pose_set": [
+          "tpose_4view"
+        ],
+        "strength": [
+          0.8,
+          1.0
+        ]
+      },
+      "ipadapter": {
+        "mode": "plus_face",
+        "weight": [
+          0.7,
+          0.8
+        ]
+      },
+      "sampler": {
+        "steps": 30,
+        "cfg": 6.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0
+      },
+      "qa": {
+        "checks": [
+          "size",
+          "alpha_border",
+          "palette",
+          "phash_unique",
+          "file_size",
+          "anatomy"
+        ]
+      },
+      "budgets": {
+        "max_master_mb": 2.0,
+        "max_import_kb": 512
+      },
+      "unity_import": {
+        "compression": "ASTC_6x6",
+        "max_texture": 2048,
+        "mipmaps": false,
+        "srgb": true,
+        "alpha_is_transparency": false
+      },
+      "laws": [
+        "3D là tuỳ chọn; pipeline 3D chưa kiểm chứng",
+        "T-pose, tay duỗi ngang, 4 góc: trước, 3/4, bên, sau"
+      ],
+      "skills": [
+        "generate_concept_tpose"
+      ],
+      "priority": 5,
+      "approval": "required"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a5_02",
+  "name_vi": "Ngoại Bang",
+  "theme_vi": "Biên giới phía Bắc: núi, rừng, đèo hẹp, đồn luỹ",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPPRPPPPPPP",
+    "PHPPRPPPPHFP",
+    "PPPPRPKKKPHH",
+    "MFFFRPMFMPFH",
+    "PPMHRMPMPPFP",
+    "PPPPRFPPPPPF",
+    "PPPFRPPPHPPM",
+    "FFPPRPPPPHPP",
+    "PPPPRPPPPPPP",
+    "PPPPRPPPPPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 7,
+      "x": 3,
+      "y": 9
+    },
+    {
+      "slot": 8,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_le_hoan",
+    "char_tran_lam",
+    "char_duong_van_nga",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Hào trưởng",
+      "level": 5,
+      "x": 1,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 5,
+      "x": 1,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Cung thủ",
+      "level": 5,
+      "x": 4,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 5,
+      "x": 5,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 5,
+      "x": 3,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 5,
+      "x": 2,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 5,
+      "x": 7,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 5,
+      "x": 1,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Cung thủ",
+      "level": 5,
+      "x": 8,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 5,
+      "x": 6,
+      "y": 2,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "defend_turns",
+    "params": {
+      "turns": 10
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

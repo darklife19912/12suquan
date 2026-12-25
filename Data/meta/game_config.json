@@ -48,7 +48,8 @@
     "Bridge": {
       "Foot": 1,
       "Horse": 1,
-      "Elephant": 1
+      "Elephant": 1,
+      "Naval": 1
     },
     "Village": {
       "Foot": 1,
@@ -63,10 +64,13 @@
     "Swamp": {
       "Foot": 3,
       "Horse": 4,
-      "Elephant": 3
+      "Elephant": 3,
+      "Naval": 2
     },
     "Mountain": null,
-    "River": null
+    "River": {
+      "Naval": 1
+    }
   },
   "terrain_bonus": {
     "Plain": {
@@ -114,5 +118,257 @@
       "Phủ"
     ]
   },
-  "note": "Số liệu cân bằng ban đầu [HƯ CẤU], chỉnh sau playtest."
+  "note": "Số liệu cân bằng ban đầu [HƯ CẤU], chỉnh sau playtest.",
+  "weapon_kinds": {
+    "Giao": {
+      "min_range": 1,
+      "max_range": 1,
+      "might": 6,
+      "hit": 80,
+      "weight": 6
+    },
+    "Dao": {
+      "min_range": 1,
+      "max_range": 1,
+      "might": 5,
+      "hit": 90,
+      "weight": 5
+    },
+    "Phu": {
+      "min_range": 1,
+      "max_range": 1,
+      "might": 8,
+      "hit": 70,
+      "weight": 8
+    },
+    "Cung": {
+      "min_range": 2,
+      "max_range": 3,
+      "might": 5,
+      "hit": 85,
+      "weight": 4
+    },
+    "No": {
+      "min_range": 2,
+      "max_range": 3,
+      "might": 8,
+      "hit": 70,
+      "weight": 9
+    },
+    "Truong": {
+      "min_range": 1,
+      "max_range": 2,
+      "might": 2,
+      "hit": 90,
+      "weight": 3,
+      "heal": true
+    }
+  },
+  "classes": {
+    "Dân binh": {
+      "move_class": "Foot",
+      "weapons": [
+        "Giao",
+        "Dao"
+      ]
+    },
+    "Giáo binh": {
+      "move_class": "Foot",
+      "weapons": [
+        "Giao"
+      ]
+    },
+    "Đao binh": {
+      "move_class": "Foot",
+      "weapons": [
+        "Dao"
+      ]
+    },
+    "Phủ binh": {
+      "move_class": "Foot",
+      "weapons": [
+        "Phu"
+      ]
+    },
+    "Cung thủ": {
+      "move_class": "Foot",
+      "weapons": [
+        "Cung"
+      ]
+    },
+    "Nỏ thủ": {
+      "move_class": "Foot",
+      "weapons": [
+        "No"
+      ]
+    },
+    "Kỵ binh": {
+      "move_class": "Horse",
+      "weapons": [
+        "Giao",
+        "Dao"
+      ]
+    },
+    "Voi chiến": {
+      "move_class": "Elephant",
+      "weapons": [
+        "Giao",
+        "Phu"
+      ]
+    },
+    "Thủy binh": {
+      "move_class": "Naval",
+      "weapons": [
+        "Giao",
+        "Cung"
+      ]
+    },
+    "Y sư": {
+      "move_class": "Foot",
+      "weapons": [
+        "Truong"
+      ]
+    },
+    "Hào trưởng": {
+      "move_class": "Foot",
+      "weapons": [
+        "Dao",
+        "Phu"
+      ]
+    },
+    "Chỉ huy": {
+      "move_class": "Foot",
+      "weapons": [
+        "Giao",
+        "Dao",
+        "Phu",
+        "Cung"
+      ]
+    }
+  },
+  "res_use": {
+    "mo_ta": "res = kháng mưu kế (res_check của skill) và hệ số hồi máu của người chữa",
+    "stratagem_per_res": 4
+  },
+  "generic_stats": {
+    "default": [
+      21,
+      6,
+      5,
+      4,
+      3,
+      4,
+      2,
+      5
+    ],
+    "Dân binh": [
+      18,
+      4,
+      3,
+      4,
+      2,
+      2,
+      1,
+      5
+    ],
+    "Cung thủ": [
+      18,
+      5,
+      6,
+      5,
+      3,
+      2,
+      2,
+      5
+    ],
+    "Nỏ thủ": [
+      19,
+      5,
+      5,
+      3,
+      2,
+      3,
+      2,
+      4
+    ],
+    "Kỵ binh": [
+      22,
+      6,
+      5,
+      6,
+      3,
+      4,
+      2,
+      7
+    ],
+    "Voi chiến": [
+      34,
+      9,
+      3,
+      2,
+      2,
+      8,
+      2,
+      4
+    ],
+    "Y sư": [
+      16,
+      1,
+      4,
+      4,
+      5,
+      1,
+      7,
+      5
+    ],
+    "Hào trưởng": [
+      28,
+      8,
+      6,
+      5,
+      4,
+      5,
+      3,
+      5
+    ]
+  },
+  "archetype_class": {
+    "Lord": "Chỉ huy",
+    "Mentor": "Chỉ huy",
+    "Rival General": "Chỉ huy",
+    "Scheming Warlord": "Chỉ huy",
+    "Proud Remnant": "Chỉ huy",
+    "Brave Companion": "Phủ binh",
+    "Tactician": "Cung thủ",
+    "Cleric": "Y sư",
+    "Young Cavalier": "Kỵ binh"
+  },
+  "items": {
+    "giap_da": {
+      "name_vi": "Giáp da",
+      "slot": "armor",
+      "def": 2
+    },
+    "mau_sat": {
+      "name_vi": "Mâu sắt",
+      "slot": "weapon",
+      "atk": 2
+    },
+    "khien_may": {
+      "name_vi": "Khiên mây",
+      "slot": "misc",
+      "def": 1
+    },
+    "giay_co": {
+      "name_vi": "Giày cỏ",
+      "slot": "misc",
+      "spd": 1
+    },
+    "co_lau_vua": {
+      "name_vi": "Cờ Lau",
+      "slot": "misc",
+      "hit": 10,
+      "owner": "char_dinh_bo_linh"
+    }
+  }
 }

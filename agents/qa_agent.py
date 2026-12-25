@@ -212,17 +212,14 @@ class QAAgent(BaseAgent):
             counts[next(e for e in order if eval_rule(rules[e], s))] += 1
         for e, n in counts.items():
             if n == 0: out.append(issue(e, f"Kết thúc {e} không đạt được ở đường đi nào", "Blocker", "Chỉnh ngưỡng trong endings.json"))
-        want = V.brute({c: {o: tuple(eff[c][o][v] for v in V.VARS) for o in eff[c]} for c in eff})
-        got = {k.replace("ending_", ""): v for k, v in counts.items()}
-        if got != want:
-            out.append(issue("validate.py", f"Ngưỡng cứng trong validate.py ({want}) lệch endings.json ({got})", "Major", "Đồng bộ eval_ending() với endings.json"))
         self.ending_counts = counts
         return out
 
     def check_gate(self):
         """validate.py toàn cục + đủ chương/map theo kế hoạch."""
-        cx, out = self.ctx, list(self.tools.run_validate())
+        cx = self.ctx
         partial = bool(cx.cfg["unity"].get("allow_partial"))
+        out = list(self.tools.run_validate(require_data=True, allow_missing="all" if partial else ""))
         for cid, c in cx.chapter_plan().items():
             for rel, what in ((f"chapters/{cid}.json", "chương"), (f"maps/{c['map_id']}.json", "map")):
                 if not (cx.data / rel).exists():

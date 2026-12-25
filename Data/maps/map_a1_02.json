@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a1_02",
+  "name_vi": "Chiêu Mộ Hào Kiệt",
+  "theme_vi": "Vùng núi đá vôi Hoa Lư, đường mòn hẹp, rừng thưa",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPRPPPPPPPP",
+    "PFPRPPPPPPFP",
+    "MHPRPPHHPFHP",
+    "PPMRFPPPPPPP",
+    "MHFRFPPPPFPP",
+    "PPFRMPMPMPHH",
+    "MFPRPPMPFPMH",
+    "FPHRPPPHPFPP",
+    "PPPRPPPPPPPP",
+    "PPPRPPPPPPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_nguyen_bac",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Hào trưởng",
+      "level": 1,
+      "x": 8,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Giáo binh",
+      "level": 1,
+      "x": 10,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 11,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 6,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 9,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Giáo binh",
+      "level": 1,
+      "x": 2,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Cung thủ",
+      "level": 1,
+      "x": 8,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 4,
+      "y": 1,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "rout",
+    "params": {
+      "team": "enemy"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

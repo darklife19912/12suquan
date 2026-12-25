@@ -10,7 +10,7 @@ Engine chỉ cần: agent.plan_tasks() để lấy danh sách việc, agent.exec
 execute() tự lo vòng "sinh → kiểm → sửa bằng patch" tối đa pipeline.max_retries lần;
 còn Blocker thì trả NEEDS_CLAUDE (engine sẽ xuất Gói Claude).
 """
-import copy, hashlib, json, os, re, subprocess, sys, tempfile, threading, unicodedata
+import copy, hashlib, json, os, re, subprocess, sys, tempfile, threading, time, unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -36,6 +36,24 @@ class ModelOutputError(Exception):
 
 class MissingInputError(Exception):
     """Thiếu dữ liệu đầu vào (không phải lỗi của model); trạm trước phải bổ sung."""
+
+
+class NeedsHuman(Exception):
+    """Cần người quyết định/bổ sung: task chuyển NEEDS_HUMAN kèm QuestionTicket."""
+    def __init__(self, question, category="missing_data", severity="blocker"):
+        super().__init__(question)
+        self.category, self.severity = category, severity
+
+
+def write_ticket(workspace, task_id, agent, err):
+    """Ghi Workspace/questions/Q-*.json và một dòng hitl_log.jsonl."""
+    d = Path(workspace) / "questions"; d.mkdir(parents=True, exist_ok=True)
+    tid = f"Q-{time.strftime('%Y%m%d_%H%M%S')}-{slug(task_id)}"
+    t = {"ticket_id": tid, "created_by": agent, "task_id": task_id, "severity": err.severity, "category": err.category, "question": str(err), "options": [], "status": "OPEN"}
+    (d / f"{tid}.json").write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
+    with open(Path(workspace) / "hitl_log.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"event_type": "question_created", "ticket_id": tid, "agent_id": agent, "action": "open", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False) + "\n")
+    return tid
 
 
 @dataclass
@@ -291,10 +309,13 @@ class Tools:
             raise MissingInputError("Qwen báo thiếu dữ liệu: " + ", ".join(map(str, obj.get("missing", []))))
         return obj, res["text"], res.get("tokens", 0)
 
-    def run_validate(self):
+    def run_validate(self, require_data=False, allow_missing=""):
         """Chạy validate.py trên Data và đọc bảng lỗi thành danh sách issue."""
-        r = subprocess.run([sys.executable, str(ROOT / "validate.py"), "--data", str(self.ctx.data)],
+        r = subprocess.run([sys.executable, str(ROOT / "validate.py"), "--data", str(self.ctx.data), "--allow-missing", allow_missing],
                            capture_output=True, text=True, encoding="utf-8")
+        if require_data and r.returncode == 2:
+            why = next((l for l in r.stdout.splitlines() if l.startswith("CHUA CO DU LIEU")), "CHUA CO DU LIEU")
+            raise NeedsHuman(why + ". Hãy tạo dữ liệu (chạy trạm tương ứng) rồi chạy lại.")
         out = []
         for ln in r.stdout.splitlines():
             if not ln.startswith("| ") or ln.startswith("| Vi tri") or ln.startswith("|---"):
@@ -325,11 +346,11 @@ class Laws:
             out.append(issue(loc, "Thiếu/sai historicity", "Major", "Gắn SU_THUC|TRUYEN_THUYET|CAN_KIEM_CHUNG|HU_CAU", ptr + "/historicity"))
         if ln.get("emotion") not in EMOTIONS:
             out.append(issue(loc, f"emotion '{ln.get('emotion')}' ngoài danh sách", "Major", "Chọn trong " + "/".join(EMOTIONS), ptr + "/emotion"))
-        bad = [y for y in re.findall(r"\b(\d{3,4})\b", tx) if y not in self.years]
+        bad = [y for y in V.find_years(tx) if y not in self.years]
         if bad:
             out.append(issue(loc, f"Năm {bad} ngoài anchors", "Major", "Xoá năm hoặc gắn CAN_KIEM_CHUNG", ptr + "/text"))
         for w in V.BANNED:
-            if re.search(r"\b" + re.escape(w) + r"\b", tx, re.I):
+            if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", tx, re.I):
                 out.append(issue(loc, f"Rò rỉ Fire Emblem: '{w}'", "Major", "Xoá từ này", ptr + "/text"))
         for w in (self.chars.get(sp) or {}).get("voice_tone", {}).get("forbidden_words", []):
             if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", tx, re.I):
@@ -468,6 +489,10 @@ class BaseAgent:
                     continue
                 if not [i for i in issues if i["sev"] in ("Blocker", "Major")]:
                     break
+        except NeedsHuman as e:
+            tid = write_ticket(cx.workspace, task.id, self.name, e)
+            res.status, res.note, res.issues = "NEEDS_HUMAN", str(e), [issue(task.id, str(e), "Blocker", f"Trả lời ticket {tid}")]
+            return res
         except qc.QwenCancelled:
             res.status, res.note = "CANCELLED", "Đã huỷ"
             return res

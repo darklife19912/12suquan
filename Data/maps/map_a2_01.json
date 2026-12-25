@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a2_01",
+  "name_vi": "Sứ Giả Bố Hải Khẩu",
+  "theme_vi": "Đường ven sông tới cửa biển Bố Hải Khẩu, bờ lau sậy, một cây cầu",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPPPPRPPPPP",
+    "PPPFPFRPPPPP",
+    "PPPPPPRPPPPH",
+    "PPPPPPRPHPPP",
+    "PPPPFPRPPPPP",
+    "WBWWWWBWWWBW",
+    "PPPFPPRPHPPP",
+    "PPPPHPRFPPFF",
+    "PPPPPPRPPPPP",
+    "PPPPPPRPPPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 7,
+      "x": 3,
+      "y": 9
+    },
+    {
+      "slot": 8,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_dinh_lien",
+    "char_le_hoan",
+    "char_tran_lam",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Hào trưởng",
+      "level": 2,
+      "x": 4,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Giáo binh",
+      "level": 2,
+      "x": 3,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 2,
+      "x": 10,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 2,
+      "x": 9,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 2,
+      "x": 3,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 2,
+      "x": 9,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 2,
+      "x": 1,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 2,
+      "x": 8,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 2,
+      "x": 1,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 2,
+      "x": 0,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 2,
+      "x": 7,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Cung thủ",
+      "level": 2,
+      "x": 10,
+      "y": 1,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "rout",
+    "params": {
+      "team": "enemy"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

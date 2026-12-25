@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "note": "[HƯ CẤU] Khởi điểm cho phong cách hình ảnh; người dùng chỉnh theo ảnh mẫu thật. Màu 'signature' bắt buộc khớp chặt (ΔE ≤ 10).",
+  "style_formula": "stylized anime fantasy, semi-realistic proportions, hand-painted texture, clean sharp lineart with soft expression shading, key light + rim light, moderate saturation, Vietnamese 10th century setting",
+  "camera": {
+    "portrait": "bust or full body, eye level, centered, subject fills 70-80% of frame",
+    "map": "top-down oblique 45 degrees, hand-painted, baked lighting",
+    "icon": "centered object, thick clean outline, plain background"
+  },
+  "negative_base": "watermark, signature, text, letters, logo, extra fingers, missing fingers, fused fingers, bad hands, bad anatomy, deformed, asymmetrical eyes, blurry, lowres, jpeg artifacts, cropped, duplicate, modern clothing, firearm, western armor, oversaturated",
+  "forbidden": [
+    "watermark",
+    "fire emblem",
+    "marth",
+    "ike",
+    "gun",
+    "pistol",
+    "rifle",
+    "modern",
+    "european knight",
+    "katana"
+  ],
+  "faction_colors": {
+    "player": {
+      "hex": "#2F6FDB",
+      "signature": true
+    },
+    "enemy": {
+      "hex": "#C63B2F",
+      "signature": true
+    },
+    "ally": {
+      "hex": "#3FA066",
+      "signature": false
+    },
+    "neutral": {
+      "hex": "#8A8F98",
+      "signature": false
+    }
+  },
+  "terrain_palette": {
+    "limestone": [
+      "#7D8A94",
+      "#A9B4BA",
+      "#5E6B75"
+    ],
+    "rice_field": [
+      "#C9A646",
+      "#8C6A2B",
+      "#E0C46A"
+    ],
+    "river": [
+      "#1F4E6B",
+      "#2F7191",
+      "#143347"
+    ],
+    "forest": [
+      "#3E6B3A",
+      "#2A4A28"
+    ],
+    "earth_road": [
+      "#8B6B4A",
+      "#B08D63"
+    ]
+  },
+  "palette_by_role": {
+    "Lord": {
+      "main": "#C83C32",
+      "accent": "#E0B43C",
+      "signature": [
+        "main"
+      ]
+    },
+    "Mentor": {
+      "main": "#3C64AA",
+      "accent": "#D9D9D9",
+      "signature": [
+        "main"
+      ]
+    },
+    "Rival General": {
+      "main": "#96283C",
+      "accent": "#5A5A66",
+      "signature": [
+        "main"
+      ]
+    },
+    "Scheming Warlord": {
+      "main": "#6E3C8C",
+      "accent": "#2B2B33",
+      "signature": [
+        "main"
+      ]
+    },
+    "Proud Remnant": {
+      "main": "#288282",
+      "accent": "#C9C9C9",
+      "signature": [
+        "main"
+      ]
+    },
+    "Brave Companion": {
+      "main": "#D28228",
+      "accent": "#6B3E1E",
+      "signature": [
+        "main"
+      ]
+    },
+    "Tactician": {
+      "main": "#4646A0",
+      "accent": "#C8C8E8",
+      "signature": [
+        "main"
+      ]
+    },
+    "Cleric": {
+      "main": "#5AA06E",
+      "accent": "#F2F2F2",
+      "signature": [
+        "main"
+      ]
+    },
+    "Young Cavalier": {
+      "main": "#3296BE",
+      "accent": "#D8C27A",
+      "signature": [
+        "main"
+      ]
+    }
+  },
+  "troop_types": {
+    "Bộ": "foot soldier with spear and round shield, light armor",
+    "Thương": "long spear infantry, layered cloth armor",
+    "Kỵ": "cavalry on horse, light lamellar armor",
+    "Cung": "archer with bamboo bow or crossbow (nỏ)",
+    "Bay": "winged or glider scout, light gear",
+    "Thánh": "temple healer in white and green robes",
+    "Ma": "mystic scholar with talisman scrolls",
+    "Thủy quân": "river sailor with boat paddle and woven hat"
+  },
+  "reference_images_note": "Ảnh mẫu đặt ở Data/art_refs/…; chỉ dùng để trích palette/phong cách hoặc làm tham chiếu IP-Adapter; ghi nguồn và giấy phép vào metadata.json."
+}

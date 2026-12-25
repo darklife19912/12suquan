@@ -1,0 +1,15 @@
+map_a1_01|Cờ Lau Nở Rộ
+map_a1_02|Chiêu Mộ Hào Kiệt
+map_a1_03|Căn Cứ Hoa Lư
+map_a2_01|Sứ Giả Bố Hải Khẩu
+map_a2_02|Đằng Châu
+map_a2_03|Bảo Vệ Bố Hải Khẩu
+map_a3_01|Đỗ Động Giang
+map_a3_02|Mưu Lược Ban Đêm
+map_a3_03|Quyết Chiến Đỗ Động Giang
+map_a4_01|Tây Hồ
+map_a4_02|Tàn Dư Nhà Ngô
+map_a4_03|Quyết Chiến Tây Hồ
+map_a5_01|Củng Cố Chính Quyền
+map_a5_02|Ngoại Bang
+map_a5_03|Lễ Đăng Quang

@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a2_02",
+  "name_vi": "Đằng Châu",
+  "theme_vi": "Đằng Châu: đồng bằng sông nước, ao hồ, cầu và bờ đê",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPPPPRPPPPP",
+    "PFPPPPRPPPHP",
+    "FPPKKKRPPPPF",
+    "FPPPFPRPPPPP",
+    "FPPHPFRPPPHP",
+    "BWWWWWBWWWWB",
+    "PPPHPPRPPPPP",
+    "PPPPPPRPPPPP",
+    "PPPPPPRPPPPP",
+    "PPPPPPRPPPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 7,
+      "x": 3,
+      "y": 9
+    },
+    {
+      "slot": 8,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_dinh_lien",
+    "char_le_hoan",
+    "char_tran_lam",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "char_pham_bach_ho",
+      "class": "Chỉ huy",
+      "level": 1,
+      "x": 0,
+      "y": 1,
+      "ai": "guard"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 5,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Giáo binh",
+      "level": 1,
+      "x": 6,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 11,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 1,
+      "x": 10,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 1,
+      "x": 6,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Phủ binh",
+      "level": 1,
+      "x": 3,
+      "y": 3,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "kill_boss",
+    "params": {
+      "boss_id": "char_pham_bach_ho"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

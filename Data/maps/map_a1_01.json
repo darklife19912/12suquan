@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a1_01",
+  "name_vi": "Cờ Lau Nở Rộ",
+  "theme_vi": "Ruộng và làng Hoa Lư",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "MMFFPPPPFFMM",
+    "MFPPPRPPPPFM",
+    "FPPVPRPPPHPF",
+    "PPPPPRPPFFPP",
+    "WWWBWWWWWBWW",
+    "PPPPPRPPPPPP",
+    "PHPPPRPPPFFP",
+    "PPPFPRPPPPPP",
+    "PPPPPRPPVPPP",
+    "FFPPPPPPPPFF"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 3,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 4,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 5,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "Dân binh",
+    "Dân binh",
+    "Dân binh",
+    "Cung thủ",
+    "Dân binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 2,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 4,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 9,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Cung thủ",
+      "level": 1,
+      "x": 6,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 8,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Hào trưởng",
+      "level": 1,
+      "x": 5,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_cuop",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 3,
+      "y": 2,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "rout",
+    "params": {
+      "team": "enemy"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

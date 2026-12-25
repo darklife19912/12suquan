@@ -45,7 +45,7 @@ DEFAULT_CONFIG = {
         "model": "qwen4-35b-a3b",
         "api_key": "",
         "temperature": 0.3,
-        "max_tokens": 16384,
+        "max_tokens": 26384,
         "send_reasoning": True,
         "reasoning_param": "reasoning_effort",
         "json_mode": True,

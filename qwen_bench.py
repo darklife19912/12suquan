@@ -31,7 +31,7 @@ def measure(client, gen_tokens=160, prompt_chars=8000, runs=2, effort="off"):
     rows = []
     for _ in range(runs):
         t0, first = time.time(), []
-        r = client.generate("", prompt, effort=effort, max_tokens=gen_tokens, json_mode=False, on_token=lambda k, t, s: first.append(time.time()) if not first else None)
+        r = client.generate("", f"[lần {time.time_ns()}] " + prompt, effort=effort, max_tokens=gen_tokens, json_mode=False, on_token=lambda k, t, s: first.append(time.time()) if not first else None)
         ttft = (first[0] - t0) if first else r["seconds"]
         rows.append({"ttft_s": round(ttft, 2), "gen_tok_s": round(r["tok_s"], 2), "tokens": r["tokens"], "seconds": round(r["seconds"], 2)})
     n = len(rows)
@@ -77,6 +77,37 @@ def sweep(cfg, candidates, make_runner, make_client, gen_tokens, prompt_chars, r
     return out, (max(good, key=lambda x: x["gen_tok_s"])["n_cpu_moe"] if good else None)
 
 
+def apply_config(path, changes):
+    """Chỉ sửa đúng các khóa trong khối qwen của config.json thật; sao lưu .bak; không tạo file mới."""
+    path = Path(path)
+    if not path.exists(): return {}
+    raw = path.read_text(encoding="utf-8"); cfg = json.loads(raw); out = {}
+    bak = path.with_name(path.name + ".bak")
+    if not bak.exists(): bak.write_text(raw, encoding="utf-8")
+    for key, val in changes.items():
+        node = cfg.setdefault("qwen", {}); *parents, last = key.split(".")
+        for k in parents: node = node.setdefault(k, {})
+        out[key] = f"{node.get(last)} → {val}"; node[last] = val
+    path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    return out
+
+
+def tickets(cfg, runner):
+    """Hai phiếu nhỏ để đo tỉ lệ JSON đúng cấu trúc."""
+    cases = [('Xuất đúng JSON {"lines":[{"speaker":"Đinh Bộ Lĩnh","text":"..."}]} gồm 3 câu thoại tiếng Việt trước trận.', "lines"),
+             ('Xuất đúng JSON {"items":[{"id":"...","name_vi":"...","def":1}]} gồm 3 món giáp thời thế kỷ X.', "items")]
+    ok = 0
+    try:
+        runner.start(); client = qc.QwenClient(cfg)
+        for prompt, key in cases:
+            try:
+                obj, _ = client.generate_json("", prompt, effort="off", max_tokens=600); ok += isinstance(obj.get(key), list) and len(obj[key]) == 3
+            except (qc.QwenError, AttributeError): pass
+    except (qr.RunnerError, qc.QwenError) as e:
+        return f"không chạy được: {e}"
+    return f"{ok}/{len(cases)} đạt"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", type=int, default=2); ap.add_argument("--gen", type=int, default=160); ap.add_argument("--prompt-chars", type=int, default=8000)
@@ -105,9 +136,10 @@ def main(argv=None):
     p.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result["measure"], ensure_ascii=False)); print("Đề xuất:", json.dumps({k: v for k, v in rec.items() if k != "bang_uoc_tinh"}, ensure_ascii=False, indent=1))
     if a.apply:
-        user = qr.load_config(); user["qwen"]["timeouts"]["generate"] = rec["timeout_generate_de_xuat"]; user["qwen"]["max_tokens"] = rec["max_tokens_de_xuat"]
-        if best is not None: user["qwen"]["n_cpu_moe"] = best
-        qr.save_config(user); print("Đã ghi vào config.json.")
+        changed = apply_config(qr.CONFIG_PATH, {"timeouts.generate": rec["timeout_generate_de_xuat"], "max_tokens": rec["max_tokens_de_xuat"]})
+        print("config.json (cũ → mới):", changed or "không có config.json nên không sửa")
+    if not a.sweep:
+        result["phieu_thu"] = tickets(cfg, runner); p.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"); print("Phiếu thử:", result["phieu_thu"])
     return 0
 
 

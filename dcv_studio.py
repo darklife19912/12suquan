@@ -245,7 +245,7 @@ class App(tk.Tk):
         r = subprocess.run([sys.executable, str(v), "--data", str(DATA)], capture_output=True, text=True, encoding="utf-8")
         self.issues_text = r.stdout.strip()
         self.log_set(("" if not append else self.log.get("1.0", "end") + "\n") + self.issues_text + ("\n" + r.stderr if r.stderr else ""))
-        self.info.config(text="Có Blocker — chưa được đồng bộ" if r.returncode else "0 Blocker")
+        self.info.config(text={0: "0 Blocker", 2: "CHƯA CÓ DỮ LIỆU để kiểm đủ"}.get(r.returncode, "Có Blocker — chưa được đồng bộ"))
 
     def claude_pack(self):
         pack = ("[CONTEXT PACK v1]\nDự án: Đại Cồ Việt — Vạn Thắng Vương (Unity, Tactical RPG mobile).\n"

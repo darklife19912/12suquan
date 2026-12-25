@@ -63,8 +63,23 @@ DEFAULT_CONFIG = {
             "s3_map": "high", "s5_code": "high", "s6_schema": "low", "s6_history": "xhigh", "fix": "high"
         }
     },
+    "tools": {
+        "comfyui": {
+            "endpoint": "http://127.0.0.1:8188", "cmd": [], "cwd": "", "args": [],
+            "health_timeout": 2, "startup_timeout": 180, "job_timeout": 600, "poll_interval": 1.0,
+            "upload_subfolder": "dcv_refs",
+            "models": {"checkpoint": "auto:xl", "lora_style": "", "controlnet_openpose": "auto:openpose", "controlnet_lineart": "auto:lineart",
+                       "ipadapter_preset_face": "PLUS FACE (portraits)", "ipadapter_preset_style": "PLUS (high strength)", "upscale": "auto:esrgan"}
+        }
+    },
+    "render": {
+        "allow_placeholder": False, "ipadapter_mode": "plus_face", "use_facedetailer": True, "use_upscale": True,
+        "face_cosine_min": 0.84, "face_auto_calibrate": True, "palette_delta_e_signature": 10, "palette_delta_e_general": 18, "palette_coverage_min": 0.60,
+        "max_retries": 3, "ship_scales": ["@2x"], "seed_base": 20260101, "min_free_vram_train_gb": 8,
+        "refs_dir": "Data/art_refs", "masters_dir": "Data/art_masters", "workflows_dir": "Data/render/workflows", "style_bible": "Data/render/style_bible.json"
+    },
     "lore": {"regenerate": False, "chunk_chars": 6000},
-    "art": {"backend": "pillow", "portrait_size": 256, "token_size": 128, "tile_size": 64, "font_path": ""},
+    "art": {"backend": "pillow", "_ghi_chu": "backend: pillow (giữ chỗ) hoặc comfyui (ảnh AI)", "portrait_size": 256, "token_size": 128, "tile_size": 64, "font_path": ""},
     "unity": {"exe": "", "build_method": "BuildScript.BuildAndroid", "timeout_sec": 3600, "allow_partial": False, "apk_name": "DCV.apk"},
     "qa": {"ai_history": True, "ai_schema": True, "max_ai_rounds": 2, "chunk_chars": 9000},
     "claude": {"bundle_dir": "Workspace/claude_bundles", "max_error_rows": 15, "max_excerpt_lines": 40},

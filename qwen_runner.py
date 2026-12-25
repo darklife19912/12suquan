@@ -31,9 +31,9 @@ DEFAULT_CONFIG = {
     "qwen": {
         "_ghi_chu": "runtime_dir tương đối tính từ project_root; server_exe và model_path tương đối tính từ runtime_dir.",
         "mode": "api",
-        "runtime_dir": "../../Qwen_Runtime",
+        "runtime_dir": "E:/AI/Game",
         "server_exe": "llama-server.exe",
-        "model_path": "",
+        "model_path": "E:/AI/Game/models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
         "host": "127.0.0.1",
         "port": 8080,
         "endpoint": "",

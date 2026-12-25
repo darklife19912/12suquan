@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "map_a4_03",
+  "name_vi": "Quyết Chiến Tây Hồ",
+  "theme_vi": "Tây Hồ về cuối: bãi lầy, cầu phao, đồi ven hồ",
+  "historicity": "HU_CAU",
+  "width": 12,
+  "height": 10,
+  "rows": [
+    "PPPRPPPPPPPP",
+    "PHPRPPPPPPHP",
+    "FHHRPHPPPPHP",
+    "HPPRPSPPPPPP",
+    "PPPRPPPPFFSS",
+    "BWWBWWWWWWWB",
+    "PPPRPPFPHPSP",
+    "PPPRPPPPPPSP",
+    "PPPRPPPPPPPP",
+    "PPPRPPPPPPPP"
+  ],
+  "player_spawns": [
+    {
+      "slot": 1,
+      "x": 5,
+      "y": 9
+    },
+    {
+      "slot": 2,
+      "x": 5,
+      "y": 8
+    },
+    {
+      "slot": 3,
+      "x": 4,
+      "y": 9
+    },
+    {
+      "slot": 4,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "slot": 5,
+      "x": 4,
+      "y": 8
+    },
+    {
+      "slot": 6,
+      "x": 6,
+      "y": 8
+    },
+    {
+      "slot": 7,
+      "x": 3,
+      "y": 9
+    },
+    {
+      "slot": 8,
+      "x": 7,
+      "y": 9
+    }
+  ],
+  "player_roster": [
+    "char_dinh_bo_linh",
+    "char_le_hoan",
+    "char_tran_lam",
+    "char_duong_van_nga",
+    "Giáo binh",
+    "Cung thủ",
+    "Đao binh",
+    "Kỵ binh"
+  ],
+  "enemy_spawns": [
+    {
+      "unit_ref": "char_ngo_nhat_khanh",
+      "class": "Chỉ huy",
+      "level": 1,
+      "x": 4,
+      "y": 3,
+      "ai": "guard"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 11,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 10,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 8,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 1,
+      "x": 1,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 1,
+      "x": 5,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Dân binh",
+      "level": 1,
+      "x": 7,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Giáo binh",
+      "level": 1,
+      "x": 8,
+      "y": 1,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 1,
+      "x": 0,
+      "y": 0,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Kỵ binh",
+      "level": 1,
+      "x": 0,
+      "y": 2,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Đao binh",
+      "level": 1,
+      "x": 9,
+      "y": 3,
+      "ai": "aggressive"
+    },
+    {
+      "unit_ref": "unit_generic_dich",
+      "class": "Nỏ thủ",
+      "level": 1,
+      "x": 7,
+      "y": 3,
+      "ai": "aggressive"
+    }
+  ],
+  "features": [],
+  "objective": {
+    "type": "kill_boss",
+    "params": {
+      "boss_id": "char_ngo_nhat_khanh"
+    }
+  },
+  "lose_conditions": [
+    "char_dinh_bo_linh bị hạ"
+  ],
+  "reinforcements": [],
+  "est_turns": 10
+}

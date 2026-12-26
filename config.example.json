@@ -25,20 +25,19 @@
     "gpu_layers": 99,
     "parallel_slots": 1,
     "extra_args": [ "--min-p", "0.01",
-  "--presence-penalty", "0",
-  "--chat-template-kwargs", "{\"enable_thinking\":false}"],
+  "--presence-penalty", "0"],
     "command_override": [],
     "model": "qwen4-35b-a3b",
     "api_key": "",
     "temperature": 0.3,
     "max_tokens": 26384,
-    "send_reasoning": false,
-    "reasoning_param": "",
+    "send_reasoning": true,
+    "reasoning_param": "reasoning_effort",
     "json_mode": true,
     "timeouts": {
       "health": 2,
       "startup": 180,
-      "generate": 600
+      "generate": 1200
     }
   },
   "pipeline": {

@@ -40,7 +40,8 @@ DEFAULT_CONFIG = {
         "ctx_size": 32768,
         "gpu_layers": 99,
         "parallel_slots": 1,
-        "extra_args": ["--min-p", "0.01", "--presence-penalty", "0"],
+        "extra_args": [ "--min-p", "0.01",
+  "--presence-penalty", "0"],
         "command_override": [],
         "model": "qwen4-35b-a3b",
         "api_key": "",
@@ -49,7 +50,7 @@ DEFAULT_CONFIG = {
         "send_reasoning": True,
         "reasoning_param": "reasoning_effort",
         "json_mode": True,
-        "timeouts": {"health": 2, "startup": 180, "generate": 600}
+        "timeouts": {"health": 2, "startup": 180, "generate": 1200}
     },
     "pipeline": {
         "max_llm_parallel": 1,

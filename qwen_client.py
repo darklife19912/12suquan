@@ -17,7 +17,7 @@ CONFIG_PATH = qr.CONFIG_PATH
 # Cấu hình phẳng mặc định cho GUI cũ.
 DEFAULTS = {
     "mode": "manual", "endpoint": "http://127.0.0.1:8080/v1", "model": "qwen4-35b-a3b", "api_key": "",
-    "temperature": 0.3, "max_tokens": 8192, "timeout": 600,
+    "temperature": 0.3, "max_tokens": 8192, "timeout": 1200,
     "send_reasoning": True, "reasoning_param": "reasoning_effort", "json_mode": True,
 }
 
